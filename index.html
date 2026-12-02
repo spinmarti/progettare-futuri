@@ -123,7 +123,7 @@ nav a:hover,nav a.on{color:var(--acid)}
 .seg button{flex:1;min-height:44px;border:1px solid #444;background:transparent;border-radius:6px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--acid);border-color:var(--acid);color:#0E0E0D}
 .scene{flex:1;border:2px dashed #555;border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(14,14,13,.92) 35%,rgba(14,14,13,.1)),url(img/grano_montagna.jpg) center/cover}
-.scene.p{border-color:var(--acid);background:linear-gradient(to top,rgba(14,14,13,.92) 35%,rgba(14,14,13,.1)),url(img/geyser.svg) center/cover}
+.scene.p{border-color:var(--acid);background:linear-gradient(to top,rgba(14,14,13,.92) 35%,rgba(14,14,13,.1)),url(img/grano_montagna.jpg) center/cover}
 .scene b{font-family:"Inter Tight",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.15}
 .scene ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:#D6D4CD}
 /* lezioni dall'archivio */
@@ -392,7 +392,7 @@ const tog=()=>{const o=bd.classList.toggle("open");bb.textContent=o?"Richiudi la
 /* spaghetto */
 const SPI=[[.12,"bottega_parma","1877 · La bottega","La pasta lunga legata a fasci in vetrina, come covoni."],[.26,"magazzino","La semola","Sacchi di semola di grano duro: da qui parte tutto."],[.40,"spaghetti_linea","La linea","Gli spaghetti escono dalla trafila e si stendono ad asciugare."],[.54,"pertutti","1959 · Per tutti","La pasta entra in ogni casa: cento lire al pacco."],[.68,"pack_oggi","Oggi","Sul pacco: 100% grano italiano."],[.80,"gusto","Il piatto","Il filo finisce nel piatto: sapore, ricordo, abitudine."],[.92,"GEYSER","2050 · Scenario immaginario","Spaghetti cotti nelle sorgenti termali: l’energia della terra al posto del gas. E con quale grano, con quanta acqua?"]];
 const sp=document.getElementById("sp"),spl=document.getElementById("spl"),coil=document.getElementById("coil");
-sp.insertAdjacentHTML("beforeend",SPI.map((x,i)=>`<div class="m ${i%2?"r":"l"}${x[1]&&x[1]!=="GEYSER"?"":" fut"}" style="top:calc(${x[0]*100}% - 60px)" data-f="${x[0]}">${x[1]==="GEYSER"?`<img src="img/geyser.svg" alt="Spaghetti che cuociono in vasche termali, con un geyser fumante sullo sfondo">`:x[1]?`<img src="${I(x[1])}" alt="${esc(x[2])}" loading="lazy">`:`<div class="ph">Il vostro 2050</div>`}<b>${esc(x[2])}</b><p>${esc(x[3])}</p></div>`).join(""));
+sp.insertAdjacentHTML("beforeend",SPI.map((x,i)=>`<div class="m ${i%2?"r":"l"}${x[1]&&x[1]!=="GEYSER"?"":" fut"}" style="top:calc(${x[0]*100}% - 60px)" data-f="${x[0]}">${x[1]==="GEYSER"?`<img src="img/grano_montagna.jpg" alt="Grano in montagna, 2050">`:x[1]?`<img src="${I(x[1])}" alt="${esc(x[2])}" loading="lazy">`:`<div class="ph">Il vostro 2050</div>`}<b>${esc(x[2])}</b><p>${esc(x[3])}</p></div>`).join(""));
 const mm=[...sp.querySelectorAll(".m")];let plen=0,pth=null;
 const drawSp=()=>{const W=sp.clientWidth,H=sp.clientHeight;if(!W)return;const cx=W/2,a=Math.min(W*.09,70);let d=`M${cx},130`;const n=26;
 for(let k=1;k<=n;k++){const y=130+(H-200)*k/n,x=cx+(k%2?a:-a);d+=` Q${x},${y-(H-200)/n/2} ${cx},${y}`}
