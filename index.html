@@ -1,689 +1,467 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Progettare futuri · Dal design speculativo al Transition Design</title>
-  <meta name="description" content="Due tradizioni progettuali che lavorano sul futuro: il design speculativo apre il dibattito su quali futuri vogliamo, il Transition Design lavora su come arrivarci.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immaginare la mostra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a studio brief for students: direct, practical, a little theatrical, like the lecture slides
+   IDEA a dark exhibition room where printed archive photos meet a desktop computer: prints on the left, a Finder window of blue folders on the right
+   PICTURE first screen: pinned prints beside a desktop window of blue folders; then a print gallery, a working folder interface, a chronology, a scroll story to 2050
+   COLOUR black room, off-white text, acid green as the one accent (as in the slides), Finder blue only for folders
+   TYPE Inter Tight 800 + Inter, as the slides
+   LAYOUT full-width black bands, content to 1240px, sticky section links, every demo usable on a phone */
+:root{color-scheme:dark;--bg:#0E0E0D;--ink:#F2F1EC;--mute:#A3A19A;--line:#2E2D2A;--panel:#1A1A18;--acid:#4CF03C;--blue:#5AB7F2;--blueD:#2F8FE0;--win:#232321}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 .8em}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.hl{background:var(--acid);color:#0E0E0D;padding:0 .18em}
+.eye{color:var(--mute);font-size:14.5px;margin-bottom:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,14,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;padding:4px max(5vw,16px)}
+nav b{font-family:"Inter Tight",sans-serif;margin-right:auto}
+nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--mute)}
+nav a:hover,nav a.on{color:var(--acid)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:19px;max-width:52ch;margin-top:18px}
+.stage{position:relative;aspect-ratio:5/4}
+.print{position:absolute;background:#F4F2EC;padding:8px 8px 26px;box-shadow:0 18px 30px -14px #000;transform:rotate(var(--r))}
+.print img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.print span{position:absolute;bottom:6px;left:10px;font-size:11.5px;color:#333}
+.pin{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--acid);box-shadow:0 2px 4px #000}
+.mini{position:absolute;right:0;bottom:0;width:62%;background:var(--win);border:1px solid #3A3936;border-radius:12px;box-shadow:0 24px 50px -20px #000;overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#2C2C2A;border-bottom:1px solid #3A3936;font-size:13px;color:var(--mute)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#555;display:inline-block}
+.bar i:nth-child(1){background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+.bar span{margin-left:8px}
+.minigrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;padding:18px 14px}
+/* folder icon */
+.fic{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;border-radius:8px;text-align:center}
+.fic svg{width:clamp(54px,7vw,76px);height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.fic span{font-size:13.5px;line-height:1.2;padding:1px 6px;border-radius:4px}
+.fic:hover span,.fic[aria-pressed=true] span{background:var(--blueD);color:#fff}
+.fic:hover,.fic[aria-pressed=true]{background:rgba(90,183,242,.12)}
+/* percorso */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.path div{border-top:2px solid var(--ink);padding-top:12px}
+.path div.g{background:var(--acid);color:#0E0E0D;border-color:#0E0E0D;padding:12px 14px 16px}
+.path b{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.path .g b{color:#0E0E0D}
+.path h3{font-size:24px;margin-bottom:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:36px}
+.split>div{background:var(--panel);border-radius:10px;padding:clamp(18px,3vw,30px)}
+.split h3{font-size:26px;margin-bottom:8px}
+.split ul{margin:8px 0 0;padding-left:18px}
+.split li{margin-bottom:4px}
+/* stampe */
+.head{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.head p{max-width:60ch;margin:0}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:#444 transparent}
+.card{flex:0 0 min(80%,300px);scroll-snap-align:start;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card div{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card small{color:var(--acid);font-weight:600;font-size:13px}
+.card p{font-size:15px;margin:0;color:#D6D4CD}
+.card .mat{font-size:13.5px;color:var(--mute);margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.gbtn{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.gbtn button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:6px;font-size:18px}
+.note{font-size:13.5px;color:var(--mute)}
+/* finder */
+.finder{background:var(--win);border:1px solid #3A3936;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.fbody{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:440px}
+.side{background:#1D1D1B;border-right:1px solid #3A3936;padding:14px 10px;font-size:14px}
+.side p{color:var(--mute);font-size:12px;margin:6px 8px}
+.side button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:7px 8px;border-radius:6px;text-align:left;min-height:36px}
+.side button[aria-pressed=true]{background:#3A3936}
+.side svg{width:18px;height:auto}
+.main{padding:18px;display:flex;flex-direction:column;gap:12px}
+.crumb{font-size:13.5px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:18px 10px}
+.file{border:0;background:none;padding:6px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;text-align:center;animation:pop .35s both;animation-delay:var(--d)}
+.file img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:2px solid #F4F2EC;box-shadow:0 6px 12px -6px #000}
+.file .ph{width:100%;aspect-ratio:1;border:2px dashed var(--acid);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--acid);font-weight:700;font-size:13px;padding:6px}
+.file:hover,.file:focus-visible{background:rgba(90,183,242,.14)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.desc{font-size:14.5px;color:#D6D4CD;border-top:1px solid #3A3936;padding-top:10px;margin-top:auto}
+/* cronologia */
+.cwrap{background:#000;border:1px solid var(--line);border-radius:10px}
+.cscroll{overflow-x:auto;scroll-behavior:smooth;scrollbar-color:#444 transparent}
+.ctrack{position:relative;height:440px;width:2100px}
+.citem{position:absolute;width:118px;border:0;background:none;padding:0;text-align:left;transition:transform .2s}
+.citem img{width:100%;display:block;border:3px solid #F4F2EC}
+.citem span{display:block;font-size:12.5px;line-height:1.3;margin-top:6px;color:#CFCDC6}
+.citem:hover,.citem:focus-visible{transform:scale(1.07);z-index:2}
+.axis{position:absolute;left:0;right:0;bottom:44px;height:2px;background:#F2F1EC}
+.tick{position:absolute;bottom:14px;font-size:12.5px;color:var(--mute);transform:translateX(-50%)}
+.pt{position:absolute;bottom:38px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#F2F1EC}
+.pt.g{background:var(--acid)}
+/* racconto */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px)}
+.steps{padding-bottom:26vh}
+.step{min-height:68vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:24px 0;opacity:.4;transition:opacity .3s}
+.step.on{opacity:1}
+.yr{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(44px,5.5vw,72px);line-height:1;color:var(--acid)}
+.step h3{margin:8px 0 10px;font-size:24px}
+.quote{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:20px;line-height:1.3;border-left:4px solid var(--acid);padding-left:14px}
+.plate{position:sticky;top:70px;height:calc(100svh - 96px);max-height:760px}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:flex;flex-direction:column;gap:8px}
+.frame.on{opacity:1}
+.frame img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:8px}
+.frame p{font-size:14px;color:var(--mute);margin:0}
+.fut{flex:1;border-radius:8px;background:var(--panel);padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:14px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;border:1px solid #444;background:transparent;border-radius:6px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--acid);border-color:var(--acid);color:#0E0E0D}
+.scene{flex:1;border:2px dashed #555;border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(14,14,13,.92) 35%,rgba(14,14,13,.1)),url(img/grano_montagna.jpg) center/cover}
+.scene.p{border-color:var(--acid);background:linear-gradient(to top,rgba(14,14,13,.92) 35%,rgba(14,14,13,.1)),url(img/geyser.svg) center/cover}
+.scene b{font-family:"Inter Tight",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.15}
+.scene ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:#D6D4CD}
+/* lezioni dall'archivio */
+.les{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.les figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.les img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+.les b{font-family:"Inter Tight",sans-serif;font-size:18px;line-height:1.15}
+.les figcaption{font-size:14.5px;color:#D6D4CD}
+/* fil rouge */
+.def{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.def div{border-top:2px solid var(--ink);padding-top:12px}
+.def b{font-family:"Inter Tight",sans-serif;font-size:24px;display:block;margin-bottom:6px}
+.fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.fr article{background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.fr .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.fr .strip img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.fr .tx{padding:18px 20px 22px}
+.fr h3{font-size:24px;margin-bottom:10px}
+.fr dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;font-size:15px}
+.fr dt{color:var(--acid);font-weight:600}.fr dd{margin:0}
+/* sensi */
+.sen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sen article{background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.sen article.g{outline:2px solid var(--acid);outline-offset:-2px}
+.sen img,.sen video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#000}
+.sen img[src*="vista_cartella"]{object-fit:contain;background:#fff;padding:6px}
+.vbtn{margin-top:6px;align-self:flex-start;min-height:40px;border:1px solid var(--acid);background:transparent;color:var(--acid);border-radius:6px;padding:0 12px;font-weight:600;font-size:14px}
+.sen div{padding:12px 14px 16px;display:flex;flex-direction:column;gap:5px}
+.sen small{font-size:12.5px;font-weight:600;color:var(--mute)}.sen .g small{color:var(--acid)}
+.sen h3{font-size:22px}
+.sen p{font-size:14.5px;margin:0;color:#D6D4CD}
+/* metafore animate */
+.box-demo{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border-radius:12px;padding:clamp(18px,3vw,32px)}
+.pbox{position:relative;width:220px;height:300px;margin:30px auto 0;perspective:700px;cursor:pointer;transform-origin:0% 100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.box-demo.open .pbox{transform:translate(10px,-46px) scale(.72) rotate(24deg)}
+.pbox:hover{transform:rotate(-3deg)}.box-demo.open .pbox:hover{transform:translate(10px,-46px) scale(.72) rotate(27deg)}
+.pbox .front{position:absolute;inset:0;background:linear-gradient(160deg,#3D7FE0,#1F56B8);border-radius:6px;box-shadow:0 24px 40px -18px #000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px;color:#fff}
+.pbox .front b{font-family:"Inter Tight",sans-serif;font-size:30px;letter-spacing:-.02em}
+.pbox .win{width:120px;height:120px;border-radius:50%;background:repeating-linear-gradient(35deg,#F6D27A 0 6px,#E9B94C 6px 12px);border:4px solid #fff}
+.pbox .front small{font-size:13px;opacity:.85}
+.pbox .lid{position:absolute;left:0;right:0;top:-26px;height:30px;background:#2B66C8;border-radius:6px 6px 0 0;transform-origin:bottom center;transition:transform .6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 -2px 0 #5A94EA inset}
+.box-demo.open .lid{transform:rotateX(115deg)}
+.bbtn{position:relative;z-index:3;display:block;margin:20px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--acid);color:#0E0E0D;font-weight:700}
+.strip{position:relative;z-index:2;display:flex;gap:12px;overflow-x:auto;padding:10px 4px 14px;scroll-snap-type:x mandatory;scrollbar-color:#444 transparent;min-height:330px;align-items:center}
+.strip .it{flex:0 0 170px;transform-origin:left top;scroll-snap-align:start;background:#F4F2EC;color:#151514;padding:8px 8px 12px;border-radius:3px;box-shadow:0 14px 24px -14px #000;opacity:0;transform:translateX(-120px) scale(.5) rotate(-6deg);transition:transform .6s cubic-bezier(.2,1.2,.4,1),opacity .4s;transition-delay:var(--d)}
+.box-demo.open .strip .it{opacity:1;transform:none}
+.strip .it img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.strip .it b{display:block;font-family:"Inter Tight",sans-serif;font-size:20px;margin-top:6px}
+.strip .it span{font-size:13px;line-height:1.3}
+.strip .it.f{background:transparent;border:2px dashed var(--acid);color:var(--acid);box-shadow:none;min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.sp-wrap{position:relative;margin-top:28px;border-radius:12px;background:var(--panel);overflow:hidden}
+.sp{position:relative;height:2100px}
+.sp svg.line{position:absolute;inset:0;width:100%;height:100%}
+.sp .fork{position:absolute;left:50%;top:10px;width:90px;margin-left:-45px}
+.sp .m{position:absolute;width:min(40%,300px);opacity:0;transform:translateY(30px) scale(.94);transition:opacity .5s,transform .5s}
+.sp .m.on{opacity:1;transform:none}
+.sp .m.l{left:4%}.sp .m.r{right:4%}
+.sp .m img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px;border:3px solid #F4F2EC}
+.sp .m b{display:block;font-family:"Inter Tight",sans-serif;font-size:20px;color:var(--acid);margin-top:8px}
+.sp .m p{font-size:14.5px;margin:2px 0 0;color:#D6D4CD}
+.sp .m.fut div.ph{aspect-ratio:4/3;border:3px dashed var(--acid);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--acid);font:800 20px/1.2 "Inter Tight",sans-serif;text-align:center;padding:10px}
+/* ibrido */
+.hy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hy div{background:var(--panel);border-radius:10px;padding:18px}
+.hy div.g{background:var(--acid);color:#0E0E0D}
+.hy b{display:block;font-family:"Inter Tight",sans-serif;font-size:19px;margin-bottom:6px}
+.hy p{font-size:15px;margin:0}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px;margin-top:30px}
+.qs p{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(19px,2vw,24px);line-height:1.25;border-top:1px solid var(--line);padding-top:12px}
+footer{font-size:14px;color:var(--mute)}
+/* quick look */
+.ql{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:4vw}
+.ql.on{display:flex}
+.ql figure{margin:0;max-width:900px;width:100%}
+.ql img{width:100%;max-height:76vh;object-fit:contain;display:block;border-radius:6px}
+.ql figcaption{margin-top:10px;font-size:15px}
+.ql button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;border:1px solid #555;background:#222;border-radius:8px;font-size:20px}
+@media(max-width:900px){.box-demo{grid-template-columns:1fr}.sen{grid-template-columns:repeat(2,minmax(0,1fr))}.les{grid-template-columns:repeat(3,minmax(0,1fr))}.fr,.def{grid-template-columns:1fr}.hero,.story,.split{grid-template-columns:1fr}.hy{grid-template-columns:repeat(2,minmax(0,1fr))}.plate{grid-row:1;top:54px;height:42svh;z-index:5;background:var(--bg);padding:6px 0}.step{min-height:55vh}.fbody{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px;border-right:0;border-bottom:1px solid #3A3936}.side p{display:none}.side button{width:auto;flex:none;white-space:nowrap}}
+@media(max-width:600px){.sp .m{width:44%}.sp .m p{font-size:13px}.sp{height:2300px}.les{grid-template-columns:repeat(2,minmax(0,1fr))}nav b{display:none}nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:18px}nav a{white-space:nowrap;flex:none}.path,.hy,.qs{grid-template-columns:1fr}.ctrack{height:400px}.citem{width:96px}}
+@media(prefers-reduced-motion:reduce){.box-demo.open .pbox{transform:translate(10px,-46px) scale(.72) rotate(24deg)}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<header class="band"><div class="wrap hero">
+<div>
+<p class="eye">Storia del pensiero sistemico · Lab di Storia per i sistemi alimentari</p>
+<h1>Immaginare <span class="hl">la mostra</span></h1>
+<p class="lead">La ricerca di questi mesi, dall’archivio al futuro, può diventare carta da toccare o un’interfaccia da esplorare. Spesso le due cose insieme: foto stampate in sala, cartelle digitali accanto. Questa pagina mostra come: prima con quello che abbiamo visto nell’archivio Martini &amp; Rossi, poi con un esempio costruito sui materiali dell’Archivio Storico Barilla.</p>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="print" style="--r:-6deg;left:0;top:4%;width:30%"><i class="pin"></i><img src="img/bottega_parma.jpg" alt=""><span>Parma</span></div>
+<div class="print" style="--r:4deg;left:24%;top:0;width:28%"><i class="pin"></i><img src="img/fiera_francia.jpg" alt=""><span>Blés de Russie</span></div>
+<div class="print" style="--r:-2deg;left:6%;top:46%;width:28%"><i class="pin"></i><img src="img/pertutti.jpg" alt=""><span>1959</span></div>
+<div class="mini"><div class="bar"><i></i><i></i><i></i><span>Archivio della mostra</span></div><div class="minigrid" id="minigrid"></div></div>
+</div>
+</div></header>
 
-<header class="top">
-  <div class="page">
-    <a class="logo" href="#inizio">Progettare futuri</a>
-    <nav aria-label="Sezioni">
-      <a href="#premessa">Premessa</a>
-      <a href="#cronologia">Cronologia</a>
-      <a href="#speculativo">Design speculativo</a>
-      <a href="#casi">Casi studio</a>
-      <a href="#transition">Transition Design</a>
-      <a href="#insieme">Insieme</a>
-      <a href="#laboratorio">Laboratorio</a>
-      <a href="#letture">Letture</a>
-    </nav>
-  </div>
-</header>
+<nav><div class="wrap"><b>Immaginare la mostra</b><a href="#percorso">Percorso</a><a href="#archivio">Archivio</a><a href="#filrouge">Fil rouge</a><a href="#metafore">Metafore</a><a href="#stampare">Stampare</a><a href="#sensi">Sensi</a><a href="#cartelle">Cartelle</a><a href="#cronologia">Cronologia</a><a href="#racconto">Racconto</a><a href="#ibrido">Ibrido</a></div></nav>
 
-<main class="page" id="inizio">
+<section class="band" id="percorso"><div class="wrap">
+<div class="head"><h2>Un percorso in tre tempi</h2><p>Qualunque forma scegliate, il visitatore attraversa la ricerca nello stesso ordine: dal passato al presente, e lì la strada si apre in più futuri.</p></div>
+<div class="path">
+<div><b>Ieri</b><h3>L’archivio e la timeline</h3><p>Le svolte dell’azienda, i documenti, le persone.</p></div>
+<div><b>Oggi</b><h3>Produzione e territorio</h3><p>Come si produce, con quali materie, luoghi e fragilità.</p></div>
+<div class="g"><b>Domani</b><h3>Futuri possibili</h3><p>Il probabile e il preferibile, messi a confronto.</p></div>
+</div>
+<div class="split">
+<div><h3>Tangibile</h3><p>Stampare, montare, appendere: il visitatore tocca, sfoglia, apre.</p><ul><li>poche foto, stampate grandi</li><li>oggetti e campioni veri</li><li>leporelli, schede, cartelle</li></ul></div>
+<div><h3>Digitale</h3><p>Un’interfaccia da esplorare: cartelle che si aprono, una cronologia da scorrere, un racconto fino al 2050.</p><ul><li>un tablet o uno schermo in sala</li><li>un sito da aprire con un QR</li><li>lo stesso archivio, a più livelli</li></ul></div>
+</div>
+</div></section>
 
-  <!-- APERTURA -->
-  <div class="intro">
-    <div>
-      <p class="kicker">Storia del Pensiero Sistemico · Lab di Storia per i Sistemi Alimentari</p>
-      <h1 class="title">Progettare futuri</h1>
-      <p class="subtitle">Dal design speculativo al Transition Design</p>
-      <ul class="stairs" aria-label="Indice">
-        <li class="l1"><a href="#premessa">Premessa</a></li>
-        <li class="l1"><a href="#cronologia">Cronologia</a></li>
-        <li class="l1"><a href="#speculativo">Design speculativo</a></li>
-        <li class="l2"><a href="#radici">Le radici</a></li>
-        <li class="l2"><a href="#critico">Design critico</a></li>
-        <li class="l2"><a href="#critiche">Le critiche</a></li>
-        <li class="l3"><a href="#casi">Casi studio</a></li>
-        <li class="l1"><a href="#transition">Transition Design</a></li>
-        <li class="l2"><a href="#fry">Defuturing</a></li>
-        <li class="l2"><a href="#framework">Framework e processo</a></li>
-        <li class="l2"><a href="#orizzonti">Three Horizons</a></li>
-        <li class="l1"><a href="#insieme">Insieme</a></li>
-        <li class="l1"><a href="#laboratorio">Laboratorio</a></li>
-        <li class="l2"><a href="#kit">Kit</a></li>
-        <li class="l2"><a href="#letture">Letture</a></li>
-      </ul>
-    </div>
-    <div class="intro-text">
-      <p>Due tradizioni progettuali lavorano sul futuro in modi diversi. Il design speculativo apre il dibattito su quali futuri vogliamo. Il Transition Design lavora su come arrivarci, nei tempi lunghi e dentro sistemi complessi.</p>
-      <ul class="legend">
-        <li><b>Design speculativo</b><span>rendere i futuri tangibili</span></li>
-        <li><b>Transition Design</b><span>trasformare i sistemi</span></li>
-        <li><b>Contesto</b><span>futures studies e critiche</span></li>
-      </ul>
-    </div>
-  </div>
 
-  <!-- PREMESSA -->
-  <section class="row" id="premessa">
-    <aside>
-      <h2>Premessa</h2>
-      <ul class="sub">
-        <li><a href="#premessa">Futures studies in breve</a></li>
-        <li><a href="#premessa">Il cono dei futuri</a></li>
-      </ul>
-    </aside>
-    <div class="two">
-      <div>
-        <h3 class="lead" style="font-weight:700">Il futuro diventa materia di progetto</h3>
-        <p>Con i <em>futuribles</em> di De Jouvenel il futuro diventa plurale. Nel 1972 <em>The Limits to Growth</em> mostra con gli scenari che il futuro dipende dalle scelte di oggi.</p>
-        <p>Il cono dei futuri distingue possibile, plausibile, probabile e preferibile: è nel preferibile che entra il design.</p>
-      </div>
-      <figure>
-        <svg viewBox="0 0 600 400" role="img" aria-label="Cono dei futuri: da oggi si aprono le fasce del possibile, del plausibile, del probabile (design di mercato) e del preferibile; la zona del design speculativo sta tra plausibile e preferibile" font-family="Inter, Helvetica, Arial, sans-serif">
-          <polygon points="30,200 580,20 580,380" fill="#f0f0f0"/>
-          <polygon points="30,200 580,80 580,320" fill="#dcdcdc"/>
-          <polygon points="30,200 580,135 580,268" fill="#bdbdbd"/>
-          <polygon points="30,200 580,172 580,244" fill="#4cf03c"/>
-          <circle cx="30" cy="200" r="7" fill="#111"/>
-          <text x="30" y="228" font-size="14" text-anchor="middle" fill="#111">Oggi</text>
-          <g font-size="15" text-anchor="end" fill="#111">
-            <text x="568" y="52">Possibile</text>
-            <text x="568" y="108">Plausibile</text>
-            <text x="568" y="160">Probabile · design di mercato</text>
-            <text x="568" y="214" font-weight="700">Preferibile</text>
-            <text x="568" y="296" font-weight="700">Zona del design speculativo</text>
-          </g>
-        </svg>
-        <figcaption>Cono dei futuri semplificato da Voros (2003); zona speculativa da Dunne e Raby (2013).</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="band" id="archivio" style="background:#141413"><div class="wrap">
+<div class="head"><h2>Che cosa ci ha insegnato <span class="hl">l’archivio</span></h2><p>Nella visita all’archivio Martini &amp; Rossi di Pessione la ricerca era già tangibile. Cinque cose viste lì che si possono rifare in mostra.</p></div>
+<div class="les" id="les"></div>
+</div></section>
 
-  <!-- CRONOLOGIA -->
-  <section class="row" id="cronologia">
-    <aside>
-      <h2>Cronologia</h2>
-      <ul class="sub">
-        <li><a href="#cronologia">1966–2026</a></li>
-      </ul>
-    </aside>
-    <div>
-      <p class="lead" style="margin-bottom:1rem">Sessant'anni di futuri progettati</p>
-      <div class="tl" aria-hidden="true">
-        <div class="tl-axis"><span></span><div class="track"><b style="left:0.0%">1960</b><b style="left:14.29%">1970</b><b style="left:28.57%">1980</b><b style="left:42.86%">1990</b><b style="left:57.14%">2000</b><b style="left:71.43%">2010</b><b style="left:85.71%">2020</b><b style="left:100.0%">2030</b></div></div>
-        <div class="lane"><span class="lane-name">Design speculativo</span><div class="track" style="height:9.65rem"><i style="left:0.0%"></i><i style="left:14.29%"></i><i style="left:28.57%"></i><i style="left:42.86%"></i><i style="left:57.14%"></i><i style="left:71.43%"></i><i style="left:85.71%"></i><i style="left:100.0%"></i>
-          <div class="ev r0" style="left:8.57%"><span><b>1966</b> Superstudio e Archizoom</span></div>
-          <div class="ev r1 end" style="left:55.71%"><span><b>1999</b> Dunne, <em>Hertzian Tales</em></span></div>
-          <div class="ev r2 end" style="left:75.71%"><span><b>2013</b> <em>Speculative Everything</em>, <em>United Micro Kingdoms</em></span></div>
-          <div class="ev r3 end" style="left:81.43%"><span><b>2017</b> Candy e Dunagan, experiential futures</span></div>
-          <div class="ev r4 end" style="left:92.86%"><span><b>2025</b> Dunne e Raby, <em>Not Here, Not Now</em></span></div>
-        </div></div>
-        <div class="lane"><span class="lane-name">Transition Design</span><div class="track" style="height:8.10rem"><i style="left:0.0%"></i><i style="left:14.29%"></i><i style="left:28.57%"></i><i style="left:42.86%"></i><i style="left:57.14%"></i><i style="left:71.43%"></i><i style="left:85.71%"></i><i style="left:100.0%"></i>
-          <div class="ev r0 end" style="left:70.0%"><span><b>2009</b> Fry, <em>Design Futuring</em>; Bleecker, design fiction</span></div>
-          <div class="ev r1 end" style="left:78.57%"><span><b>2015</b> Transition Design a Carnegie Mellon</span></div>
-          <div class="ev r2 end" style="left:80.0%"><span><b>2016</b> Three Horizons, Sharpe et al.</span></div>
-          <div class="ev r3 end" style="left:94.29%"><span><b>2026</b> Wong et al. e Lockton: speculativo e sistemico insieme</span></div>
-        </div></div>
-        <div class="lane"><span class="lane-name">Contesto</span><div class="track" style="height:6.55rem"><i style="left:0.0%"></i><i style="left:14.29%"></i><i style="left:28.57%"></i><i style="left:42.86%"></i><i style="left:57.14%"></i><i style="left:71.43%"></i><i style="left:85.71%"></i><i style="left:100.0%"></i>
-          <div class="ev r0" style="left:10.0%"><span><b>1967</b> <em>Futuribili</em>: designer e futurologi</span></div>
-          <div class="ev r1" style="left:17.14%"><span><b>1972</b> <em>The Limits to Growth</em></span></div>
-          <div class="ev r2 end" style="left:82.86%"><span><b>2018</b> Escobar, <em>Designs for the Pluriverse</em></span></div>
-        </div></div>
-      </div>
-      <ol class="chron">
-        <li><span class="y">1966</span><span>Nascono Superstudio e Archizoom</span><span class="c">Design speculativo</span></li>
-        <li><span class="y">1967</span><span><em>Futuribili</em>: designer e futurologi</span><span class="c">Contesto</span></li>
-        <li><span class="y">1972</span><span><em>The Limits to Growth</em></span><span class="c">Contesto</span></li>
-        <li><span class="y">1999</span><span>Dunne, <em>Hertzian Tales</em></span><span class="c">Design speculativo</span></li>
-        <li><span class="y">2009</span><span>Fry, <em>Design Futuring</em>; Bleecker, design fiction</span><span class="c">Transition Design</span></li>
-        <li><span class="y">2013</span><span><em>Speculative Everything</em>, <em>United Micro Kingdoms</em></span><span class="c">Design speculativo</span></li>
-        <li><span class="y">2015</span><span>Transition Design a Carnegie Mellon</span><span class="c">Transition Design</span></li>
-        <li><span class="y">2016</span><span>Three Horizons, Sharpe et al.</span><span class="c">Transition Design</span></li>
-        <li><span class="y">2017</span><span>Candy e Dunagan, experiential futures</span><span class="c">Design speculativo</span></li>
-        <li><span class="y">2018</span><span>Escobar, <em>Designs for the Pluriverse</em></span><span class="c">Contesto</span></li>
-        <li><span class="y">2025</span><span>Dunne e Raby, <em>Not Here, Not Now</em></span><span class="c">Design speculativo</span></li>
-        <li><span class="y">2026</span><span>Wong et al. e Lockton: speculativo e sistemico insieme</span><span class="c">Transition Design</span></li>
-      </ol>
-    </div>
-  </section>
+<section class="band" id="filrouge"><div class="wrap">
+<div class="head"><h2>Il fil rouge e <span class="hl">la metafora</span></h2><p>Per non fare una somma di pannelli servono due scelte: che cosa attraversa i tempi, e a che cosa assomiglia la mostra.</p></div>
+<div class="def">
+<div><b>Il fil rouge</b><p>Una cosa sola che torna in ieri, oggi e domani: una materia, un gesto, un oggetto, un luogo. Il visitatore la segue e capisce come cambia.</p></div>
+<div><b>La metafora</b><p>La forma dell’intera mostra presa dal mondo dell’azienda: una cantina, una dispensa, un archivio da aprire. Decide come ci si muove e che cosa si tocca.</p></div>
+</div>
+<div class="fr">
+<article><div class="strip"><img src="img/m_lettere.jpg" alt="Lettere 1864"><img src="img/m_vetrina.jpg" alt="Lettera della vendemmia 1901"><img src="img/m_bottiglie.jpg" alt="Bottiglie catalogate"><img src="img/m_diapositive.jpg" alt="Diapositive anni 80"></div><div class="tx"><h3>Martini &amp; Rossi</h3><dl><dt>Fil rouge</dt><dd>La vendemmia e il clima: dalla lettera del 1901 sulla pioggia che riduce il raccolto alle uve e alle erbe del 2050.</dd><dt>Metafora</dt><dd>La cantina: si scende tra scaffali di bottiglie catalogate, ogni bottiglia è un anno, l’ultima è ancora vuota.</dd><dt>Da toccare</dt><dd>Un cartellino d’archivio, un’etichetta, un grappolo.</dd></dl></div></article>
+<article><div class="strip"><img src="img/fiera_francia.jpg" alt="Fiera in Francia"><img src="img/stand_grano.jpg" alt="Stand grano duro nazionale"><img src="img/magazzino.jpg" alt="Magazzino dei sacchi"><img src="img/pack_oggi.jpg" alt="Packaging di oggi"></div><div class="tx"><h3>Barilla</h3><dl><dt>Fil rouge</dt><dd>Il grano: dai “blés de Russie” di una fiera in Francia, ai “prodotti di grano duro nazionale”, al “100% grano italiano” di oggi, fino al grano di un clima più caldo.</dd><dt>Metafora</dt><dd>La dispensa: scaffali di scatole blu, ognuna una cartella da aprire; l’ultima scatola è quella del futuro.</dd><dt>Da toccare</dt><dd>Spighe, semola, una scatola da aprire.</dd></dl></div></article>
+</div>
+<p class="note" style="margin-top:16px">Domanda per il gruppo: qual è la cosa che attraversa tutta la storia della vostra azienda? E a che cosa assomiglierebbe la vostra mostra?</p>
+</div></section>
 
-  <!-- DESIGN SPECULATIVO -->
-  <section class="row" id="speculativo">
-    <aside>
-      <h2>Design speculativo</h2>
-      <ul class="sub">
-        <li><a href="#radici">Le radici</a></li>
-        <li><a href="#critico">Design critico</a></li>
-        <li><a href="#everything">Speculative Everything</a></li>
-        <li><a href="#affini">Pratiche affini</a></li>
-        <li><a href="#critiche">Le critiche</a></li>
-        <li><a href="#casi">Casi studio</a></li>
-      </ul>
-    </aside>
-    <div>
-      <p class="lead">Rendere i futuri tangibili, per discuterli.</p>
+<section class="band" id="metafore" style="background:#141413"><div class="wrap">
+<div class="head"><h2>La metafora, <span class="hl">in movimento</span></h2><p>Due esempi di come la metafora può diventare l’interazione stessa della mostra: una scatola da cui esce la storia, uno spaghetto che srotolandosi la racconta.</p></div>
+<div class="box-demo" id="boxdemo">
+<div><div class="pbox" aria-hidden="true"><div class="lid"></div><div class="front"><b>pasta</b><span class="win"></span><small>dal 1877 · 500 g di storia</small></div></div><button class="bbtn" id="boxbtn" aria-expanded="false" aria-controls="strip">Apri la scatola</button></div>
+<div><h3 style="font-size:24px;margin-bottom:6px">1 · La scatola</h3><p class="mute" style="max-width:56ch">La confezione è l’oggetto che tutti conoscono: aprendola, invece della pasta esce la cronologia dell’azienda, come un leporello. L’ultima carta è il futuro. In mostra può essere una scatola vera, gigante, da aprire.</p><div class="strip" id="strip" tabindex="0" aria-label="Cronologia uscita dalla scatola"></div></div>
+</div>
+<div class="sp-wrap"><div style="padding:clamp(18px,3vw,32px) clamp(18px,3vw,32px) 0"><h3 style="font-size:24px;margin-bottom:6px">2 · Lo spaghetto</h3><p class="mute" style="max-width:60ch;margin:0">Scorrete: lo spaghetto si srotola dalla forchetta e lungo il filo compaiono i materiali, dalla bottega al piatto, fino al 2050. Il fil rouge è letteralmente un filo: in mostra può essere una corda gialla che attraversa la sala.</p></div>
+<div class="sp" id="sp"><svg class="line" id="spl" aria-hidden="true"></svg>
+<svg class="fork" viewBox="0 0 90 150" aria-hidden="true"><rect x="41" y="0" width="8" height="58" rx="4" fill="#BDBBB4"/><path d="M41 54h8l23 12v6H18v-6z" fill="#CFCDC6"/><rect x="18" y="70" width="7" height="58" rx="3.5" fill="#CFCDC6"/><rect x="33" y="70" width="7" height="58" rx="3.5" fill="#CFCDC6"/><rect x="50" y="70" width="7" height="58" rx="3.5" fill="#CFCDC6"/><rect x="65" y="70" width="7" height="58" rx="3.5" fill="#CFCDC6"/><g id="coil" fill="none" stroke="#F2C94C" stroke-width="7" stroke-linecap="round"><ellipse cx="45" cy="100" rx="34" ry="9"/><ellipse cx="45" cy="111" rx="36" ry="9"/><ellipse cx="45" cy="122" rx="33" ry="9"/></g></svg>
+</div></div>
+</div></section>
 
-      <div class="block" id="radici">
-        <p class="label">Anni sessanta e settanta · Le radici</p>
-        <h3>Il progetto come critica</h3>
-        <div class="cols">
-          <div>
-            <p class="label">Il design radicale</p>
-            <p>Superstudio e Archizoom, a Firenze dal 1966, usano il progetto per criticare il presente e immaginare altri mondi possibili.</p>
-          </div>
-          <div>
-            <p class="label"><em>Futuribili</em>, 1967–1974</p>
-            <p>Nella rivista di Pietro Ferraro, Gui Bonsiepe e Giulio Carlo Argan discutono di futuro accanto ai futurologi: il design è già al tavolo.</p>
-          </div>
-        </div>
-      </div>
+<section class="band" id="stampare" style="background:#141413"><div class="wrap">
+<div class="head"><h2><span class="hl">Stampare</span> la ricerca</h2><p>Sì alle foto stampate, ma scelte: poche e grandi, montate in un formato che inviti a usarle. Sei formati da prendere come riferimento.</p></div>
+<div class="gal" id="gal" tabindex="0" aria-label="Formati di stampa, scorrevoli in orizzontale"></div>
+<div class="gbtn"><button id="gp" aria-label="Precedente">←</button><button id="gn" aria-label="Successivo">→</button></div>
+<p class="note">Le immagini di riferimento di allestimenti altrui vanno citate con la fonte se usate in pubblico.</p>
+</div></section>
 
-      <div class="block" id="critico">
-        <p class="label">Dunne e Raby · Royal College of Art</p>
-        <h3>Dal design affermativo al design critico</h3>
-        <p>Con <em>Hertzian Tales</em> (1999) Anthony Dunne introduce il critical design: oggetti che interrogano la tecnologia invece di renderla solo più desiderabile. Il manifesto A/B, con Fiona Raby, mette a confronto due modi di intendere il progetto.</p>
-        <table class="ab">
-          <thead><tr><th>A · affermativo</th><th>B · critico</th></tr></thead>
-          <tbody>
-            <tr><td>Risolve problemi</td><td>Trova problemi</td></tr>
-            <tr><td>Dà risposte</td><td>Pone domande</td></tr>
-            <tr><td>Progetto per la produzione</td><td>Progetto per il dibattito</td></tr>
-            <tr><td>Fantascienza</td><td>Finzione sociale</td></tr>
-            <tr><td>Applicazioni</td><td>Implicazioni</td></tr>
-            <tr><td>Ci fa comprare</td><td>Ci fa pensare</td></tr>
-          </tbody>
-        </table>
-        <p class="src">Coppie scelte dal manifesto A/B, Dunne e Raby, <em>Speculative Everything</em> (2013).</p>
-      </div>
+<section class="band" id="sensi"><div class="wrap">
+<div class="head"><h2>Una mostra per <span class="hl">i sensi</span></h2><p>Sono tutte aziende del cibo: la mostra può parlare ai sensi. Vista e tatto sono i più immediati; udito, olfatto e gusto si aggiungono se il gruppo vuole.</p></div>
+<div class="sen" id="sen"></div>
+<p class="note" style="margin-top:14px">Da fare già ora, nelle visite in azienda: registrare i suoni con il telefono, raccogliere campioni, fotografare colori e gesti. Per gli assaggi: allergeni e igiene, da concordare con l’organizzazione.</p>
+</div></section>
 
-      <div class="block" id="everything">
-        <p class="label">2013 · Speculative Everything</p>
-        <blockquote class="big">Il design speculativo è una posizione, non un metodo: artefatti che incarnano valori alternativi per chiederci quali futuri vogliamo, e per chi.</blockquote>
-        <div class="cols">
-          <div>
-            <h4>Tra plausibile e preferibile</h4>
-            <p>Lontano dal probabile su cui lavora il design di mercato.</p>
-          </div>
-          <div>
-            <h4>United Micro Kingdoms</h4>
-            <p>Design Museum, 2013: un'Inghilterra divisa in quattro società, ciascuna con tecnologie e valori propri.</p>
-          </div>
-        </div>
-      </div>
+<section class="band" id="cartelle"><div class="wrap">
+<div class="head"><h2>Un archivio in <span class="hl">cartelle</span></h2><p>L’esempio Barilla, come un’interfaccia che tutti sanno usare. Cliccate una cartella, poi un file per vederlo in anteprima. La cartella Futuro è quella che ogni gruppo riempie.</p></div>
+<div class="finder">
+<div class="bar"><i></i><i></i><i></i><span id="wtitle">Archivio della mostra</span></div>
+<div class="fbody">
+<div class="side" id="side"><p>Archivio</p></div>
+<div class="main"><p class="crumb" id="crumb">Archivio della mostra</p><div class="fgrid" id="fgrid" aria-live="polite"></div><p class="desc" id="desc"></p></div>
+</div>
+</div>
+</div></section>
 
-      <div class="block" id="affini">
-        <p class="label">Pratiche affini</p>
-        <h3>Far vivere il futuro</h3>
-        <div class="cols">
-          <div>
-            <p class="label">2009</p>
-            <h4>Design fiction</h4>
-            <p>Julian Bleecker: prototipi diegetici, oggetti che rendono credibile un mondo narrativo.</p>
-          </div>
-          <div>
-            <p class="label">2017</p>
-            <h4>Experiential futures</h4>
-            <p>Stuart Candy e Jake Dunagan: situazioni immersive che colmano il divario tra scenari astratti e vita vissuta.</p>
-          </div>
-          <div>
-            <p class="label">2025</p>
-            <h4>Oltre il futuro</h4>
-            <p>Superflux lavora su ecologia e più-che-umano; con <em>Not Here, Not Now</em> Dunne e Raby guardano a ciò che non è qui e non è ora.</p>
-          </div>
-        </div>
-        <p class="src">Un ponte con i futures studies: <em>The Thing from the Future</em>, il gioco di carte di Stuart Candy per immaginare oggetti dal futuro, usato anche nei laboratori UNESCO.</p>
-      </div>
+<section class="band" id="cronologia" style="background:#141413"><div class="wrap">
+<div class="head"><h2>Scorrere <span class="hl">il tempo</span></h2><p>Una cronologia visiva dei materiali Barilla, sopra una linea del tempo in scala reale fino al 2050. Si vede dove la storia è densa e dove tace. Riferimento: <a href="https://bertbalcaen.be/visual-chronology/">Visual Chronology</a> di Bert Balcaen.</p></div>
+<div class="cwrap"><div class="cscroll" id="cs" tabindex="0" aria-label="Cronologia scorrevole"><div class="ctrack" id="ct" style="width:3000px"></div></div></div>
+<p class="note">Date indicative, ricavate dai materiali: da verificare con l’Archivio Storico Barilla.</p><div class="gbtn"><button id="cp" aria-label="Indietro nel tempo">←</button><button id="cn" aria-label="Avanti nel tempo">→</button></div>
+</div></section>
 
-      <div class="block" id="critiche">
-        <p class="label">Le critiche</p>
-        <h3>Futuri di chi?</h3>
-        <div class="cols">
-          <div>
-            <p class="label">Cameron Tonkinwise, 2014</p>
-            <p>I futuri non sono una vetrina tra cui scegliere, ma processi di trasformazione da costruire.</p>
-          </div>
-          <div>
-            <p class="label">Prado e Oliveira, 2014</p>
-            <p>Il design speculativo rischia di proiettare nel futuro i privilegi di uno sguardo occidentale.</p>
-          </div>
-          <div>
-            <p class="label">Arturo Escobar, 2018</p>
-            <p>Il pluriverso: molti mondi, molti modi di progettare.</p>
-          </div>
-          <div>
-            <p class="label">Da qui</p>
-            <p>La spinta verso futuri immaginati con le comunità, radicati nei sistemi reali.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band" id="racconto"><div class="wrap">
+<div class="head"><h2>Dall’origine <span class="hl">al futuro</span></h2><p>Il racconto Barilla da scorrere, con il grano come fil rouge: a ogni tappa cambia l’immagine. L’ultima non è nell’archivio, è il futuro.</p></div>
+</div>
+<div class="story wrap">
+<div class="steps" id="steps">
+<article class="step" data-f="0"><p class="yr">1877</p><h3>Una bottega a Parma</h3><p>Tutto comincia da una bottega di pane e pasta a Parma. Nelle vetrine la pasta lunga è legata a fasci, come covoni di grano: il prodotto si mostra per quello che è.</p></article>
+<article class="step" data-f="1"><p class="yr">Primo ’900</p><h3>La fabbrica e chi ci lavora</h3><p>La bottega diventa pastificio. Le foto di gruppo davanti alla fabbrica ricordano che dietro ogni pacco ci sono centinaia di persone.</p></article>
+<article class="step" data-f="2"><p class="yr">Anni ’20</p><h3>Il grano viene da lontano</h3><p class="quote">“…fabriquée avec les semoules retirées des meilleurs blés de Russie”</p><p>In una fiera in Francia la pasta si vende raccontando il grano russo da cui nasce. La materia prima è già al centro della comunicazione: ecco il fil rouge.</p></article>
+<article class="step" data-f="3"><p class="yr">Anni ’30</p><h3>Grano duro nazionale</h3><p>Pochi anni dopo gli stand celebrano i “prodotti di grano duro nazionale”, e i magazzini si riempiono di sacchi di semola. Da dove viene il grano cambia con la storia del paese.</p></article>
+<article class="step" data-f="4"><p class="yr">Anni ’50–’60</p><h3>Macchine e pasta per tutti</h3><p>Le linee industriali producono a ritmo continuo; nel 1959 la pubblicità parla di “pasta per tutti” a cento lire. La scatola blu diventa riconoscibile ovunque.</p></article>
+<article class="step" data-f="5"><p class="yr">Oggi</p><h3>Il grano, scritto sulla scatola</h3><p>Sul pacco di oggi c’è “100% grano italiano”; il marchio è cambiato molte volte dal 1908; l’archivio conserva tutto, scaffale dopo scaffale.</p></article>
+<article class="step" data-f="6"><p class="yr">2050</p><h3>E il grano di domani?</h3><p>Con estati più calde e meno acqua, il grano duro potrebbe cambiare luogo, varietà, prezzo. Scegliete quale futuro guardare. Gli scenari sono esempi, da sostituire con quelli del gruppo.</p></article>
+</div>
+<aside class="plate" id="plate" aria-live="polite"></aside>
+</div>
+</section>
 
-  <!-- CASI STUDIO -->
-  <section class="row" id="casi">
-    <aside>
-      <h2>Casi studio</h2>
-      <ul class="sub" id="filtri">
-        <li><button type="button" data-filter="tutti" aria-pressed="true">Tutti <span class="count"></span></button></li>
-        <li><button type="button" data-filter="speculativo" aria-pressed="false">Design speculativo <span class="count"></span></button></li>
-        <li><button type="button" data-filter="transition" aria-pressed="false">Transition Design <span class="count"></span></button></li>
-        <li><button type="button" data-filter="cibo" aria-pressed="false">Sistemi alimentari <span class="count"></span></button></li>
-        <li><button type="button" data-filter="strumenti" aria-pressed="false">Strumenti <span class="count"></span></button></li>
-        <li><button type="button" data-filter="contesto" aria-pressed="false">Contesto <span class="count"></span></button></li>
-      </ul>
-    </aside>
-    <div>
-      <!--
-        PER AGGIUNGERE UN CASO STUDIO copia un blocco <article> qui sotto e cambia i testi.
-        data-cat: una o più categorie tra speculativo, transition, cibo, strumenti, contesto (separate da spazio).
-        Immagine: carica il file nella cartella img/casi/ e scrivi il suo nome in src.
-        Se l'immagine manca, al suo posto compare il riquadro nero con il testo di <span class="ph">.
-      -->
-      <div class="archive">
+<section class="band" id="ibrido" style="background:#141413"><div class="wrap">
+<div class="head"><h2>Tra carta <span class="hl">e schermo</span></h2><p>Le mostre migliori mescolano i due mondi: la carta attira e si tocca, lo schermo porta in profondità.</p></div>
+<div class="hy">
+<div class="g"><b>Il QR sulla stampa</b><p>Accanto a una foto stampata, un QR apre l’intervista o la cartella digitale.</p></div>
+<div><b>La cartella doppia</b><p>Una cartella vera da aprire sul tavolo, la stessa cartella sul tablet con i materiali completi.</p></div>
+<div><b>Le cuffie</b><p>Le voci delle interviste e i suoni della produzione, appesi sopra le immagini.</p></div>
+<div><b>Il prototipo</b><p>L’oggetto dal futuro non sta in vetrina: si prende in mano, si apre, si usa. È lì che il futuro diventa esperienza.</p></div>
+</div>
+<h3 style="font-size:clamp(24px,2.6vw,32px);margin:40px 0 6px">Dal prototipo all’esperienza: <span class="hl">come sorprendere</span></h3>
+<p class="mute" style="max-width:62ch;margin-bottom:18px">Un prototipo da guardare informa; un prototipo da usare resta in mente. Cinque modi per spiazzare il visitatore, con l’esempio Barilla.</p>
+<div class="hy" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))">
+<div class="g"><b>Usarlo davvero</b><p>Il pacco del 2050 si apre, si legge l’etichetta, si assaggia. Il visitatore diventa il cliente di quel futuro.</p></div>
+<div><b>Cambiare scala</b><p>Una penna gigante da attraversare, una spiga alta due metri: la scala diversa fa guardare con occhi nuovi.</p></div>
+<div><b>Un dettaglio vero</b><p>Un prezzo, una data di scadenza 2050, un’avvertenza sul grano di montagna: più il dettaglio è banale, più il futuro sembra reale.</p></div>
+<div><b>Il rovesciamento</b><p>La scatola che si apre su qualcosa di inatteso: invece della pasta, la storia; invece del grano, la sua mancanza.</p></div>
+<div><b>Guardare oggi dal futuro</b><p>Una vetrina del 2050 dove il nostro presente è l’archivio: il pacco di oggi esposto come reperto.</p></div>
+</div>
+<div class="qs">
+<p>Che cosa del vostro archivio va toccato, e che cosa va esplorato su uno schermo?</p>
+<p>Quale immagine stampereste più grande di tutte?</p>
+<p>Che cosa c’è nella vostra cartella Futuro?</p>
+<p>Con quale domanda esce il visitatore?</p>
+</div>
+</div></section>
 
-        <article class="case" data-cat="speculativo">
-          <div class="thumb"><img src="img/casi/superstudio.jpg" alt=""><span class="ph">1966</span></div>
-          <h3>Superstudio e Archizoom</h3>
-          <p class="who">Firenze · dal 1966</p>
-          <p class="desc">Il design radicale usa il progetto per criticare il presente e immaginare altri mondi possibili.</p>
-          <p class="tag">Design speculativo</p>
-        </article>
+<footer class="band"><div class="wrap">Immagini dell’Archivio Storico Barilla e materiali pubblicitari Barilla raccolti online, usati a scopo didattico: per usi pubblici chiedere l’autorizzazione all’archivio. Foto della visita all’archivio Martini &amp; Rossi, Pessione, scattate durante il laboratorio. Date indicative da verificare. Immagini di allestimento: riferimenti raccolti online, fonti da indicare. Archivi digitali: <a href="https://www.europeana.eu/it">Europeana</a> · <a href="https://www.packagingdesignarchive.org/">Packaging Design Archive</a>.</div></footer>
 
-        <article class="case" data-cat="contesto">
-          <div class="thumb"><img src="img/futuribili-13-14.jpg" alt="Copertina di Futuribili n. 13-14, 1969"><span class="ph">1967</span></div>
-          <h3><em>Futuribili</em></h3>
-          <p class="who">Pietro Ferraro · 1967–1974</p>
-          <p class="desc">Bonsiepe e Argan discutono di futuro accanto ai futurologi. Copertina del n. 13-14, 1969, courtesy Istoreto, Torino.</p>
-          <p class="tag">Contesto</p>
-        </article>
-
-        <article class="case" data-cat="speculativo">
-          <div class="thumb"><img src="img/casi/hertzian-tales.jpg" alt=""><span class="ph">1999</span></div>
-          <h3><em>Hertzian Tales</em></h3>
-          <p class="who">Anthony Dunne · 1999</p>
-          <p class="desc">Nasce il critical design: oggetti che interrogano la tecnologia invece di renderla più desiderabile.</p>
-          <p class="tag">Design speculativo</p>
-        </article>
-
-        <article class="case" data-cat="speculativo">
-          <div class="thumb"><img src="img/casi/design-fiction.jpg" alt=""><span class="ph">2009</span></div>
-          <h3>Design fiction</h3>
-          <p class="who">Julian Bleecker · 2009</p>
-          <p class="desc">Prototipi diegetici: oggetti che rendono credibile un mondo narrativo.</p>
-          <p class="tag">Design speculativo</p>
-        </article>
-
-        <article class="case" data-cat="speculativo">
-          <div class="thumb"><img src="img/casi/united-micro-kingdoms.jpg" alt=""><span class="ph">2013</span></div>
-          <h3>United Micro Kingdoms</h3>
-          <p class="who">Dunne e Raby · Design Museum, 2013</p>
-          <p class="desc">Un'Inghilterra divisa in quattro società, ciascuna con tecnologie e valori propri.</p>
-          <p class="tag">Design speculativo</p>
-        </article>
-
-        <article class="case" data-cat="speculativo">
-          <div class="thumb"><img src="img/casi/people-who-vanished.jpg" alt=""><span class="ph">2017</span></div>
-          <h3><em>The People Who Vanished</em></h3>
-          <p class="who">Candy e Dunagan · 2017</p>
-          <p class="desc">Experiential futures: situazioni immersive che colmano il divario tra scenari astratti e vita vissuta.</p>
-          <p class="tag">Design speculativo</p>
-        </article>
-
-        <article class="case" data-cat="speculativo">
-          <div class="thumb"><img src="img/casi/superflux.jpg" alt=""><span class="ph">SF</span></div>
-          <h3>Superflux</h3>
-          <p class="who">Studio · Londra</p>
-          <p class="desc">Futuri speculativi su ecologia e più-che-umano.</p>
-          <p class="tag">Design speculativo</p>
-        </article>
-
-        <article class="case" data-cat="speculativo">
-          <div class="thumb"><img src="img/casi/not-here-not-now.jpg" alt=""><span class="ph">2025</span></div>
-          <h3><em>Not Here, Not Now</em></h3>
-          <p class="who">Dunne e Raby · 2025</p>
-          <p class="desc">Lo sguardo si sposta su ciò che non è qui e non è ora.</p>
-          <p class="tag">Design speculativo</p>
-        </article>
-
-        <article class="case" data-cat="transition cibo">
-          <div class="thumb"><img src="img/casi/fixourfood.jpg" alt=""><span class="ph">2024</span></div>
-          <h3>FixOurFood</h3>
-          <p class="who">Yorkshire · Buckton et al., 2024</p>
-          <p class="desc">Un processo Three Horizons contrappone il sistema alimentare "degenerativo" a uno rigenerativo e individua sei aree d'azione.</p>
-          <p class="tag">Transition Design · Sistemi alimentari</p>
-        </article>
-
-        <article class="case" data-cat="speculativo cibo">
-          <div class="thumb"><img src="img/casi/orti-urbani-newcastle.jpg" alt=""><span class="ph">Orti</span></div>
-          <h3>Orti urbani</h3>
-          <p class="who">Open Lab, Newcastle University</p>
-          <p class="desc">Design speculativo partecipativo con una comunità di coltivatori: mappe, camminate, giochi e making per immaginare la sovranità alimentare.</p>
-          <p class="tag">Design speculativo · Sistemi alimentari</p>
-        </article>
-
-        <article class="case" data-cat="strumenti speculativo">
-          <div class="thumb"><img src="img/casi/thing-from-the-future.jpg" alt=""><span class="ph">Carte</span></div>
-          <h3><em>The Thing from the Future</em></h3>
-          <p class="who">Candy e Watson · Situation Lab</p>
-          <p class="desc">Carte gratuite da stampare per immaginare oggetti dal futuro, usate anche nei laboratori UNESCO.</p>
-          <p class="tag">Strumenti</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- TRANSITION DESIGN -->
-  <section class="row" id="transition">
-    <aside>
-      <h2>Transition Design</h2>
-      <ul class="sub">
-        <li><a href="#fry">Defuturing</a></li>
-        <li><a href="#framework">Il framework</a></li>
-        <li><a href="#processo">Il processo</a></li>
-        <li><a href="#orizzonti">Three Horizons</a></li>
-      </ul>
-    </aside>
-    <div>
-      <p class="lead">Progettare le transizioni dei sistemi, nei tempi lunghi.</p>
-
-      <div class="block" id="fry">
-        <p class="label">Le radici · Tony Fry, <em>Design Futuring</em>, 2009</p>
-        <h3>Defuturing e pratica redirettiva</h3>
-        <div class="cols">
-          <div>
-            <p class="label">Defuturing</p>
-            <h4>L'insostenibile consuma i futuri</h4>
-            <p>Lo sviluppo insostenibile riduce attivamente i futuri possibili.</p>
-          </div>
-          <div>
-            <p class="label">Redirezione</p>
-            <h4>Il design riorienta</h4>
-            <p>Il progetto cambia direzione a pratiche, sistemi e abitudini, invece di ottimizzarli.</p>
-          </div>
-          <div>
-            <p class="label">Sustainment</p>
-            <h4>Sostenere il futuro</h4>
-            <p>Non sostenere lo stato delle cose, ma la possibilità stessa di un futuro.</p>
-          </div>
-        </div>
-        <p class="src">Fry distingue la Sustainment da una sostenibilità che finisce per sostenere l'insostenibile. Nel 2026 ha pubblicato <em>Contrapractice: Action Against Defuturing</em>.</p>
-      </div>
-
-      <div class="block two" id="framework">
-        <div>
-          <p class="label">Carnegie Mellon · 2015</p>
-          <h3>Il framework</h3>
-          <p>Terry Irwin, Gideon Kossoff e Cameron Tonkinwise propongono il Transition Design come nuovo ambito di pratica e ricerca.</p>
-          <p>Quattro aree che si rafforzano a vicenda: cambiare una cambia le altre.</p>
-        </div>
-        <figure>
-          <svg viewBox="0 0 600 430" role="img" aria-label="Transition Design Framework in quattro aree collegate da un ciclo: visione per la transizione, teorie del cambiamento, mentalità e postura, nuovi modi di progettare" font-family="Inter, Helvetica, Arial, sans-serif">
-            <rect x="0" y="0" width="290" height="205" fill="#f0f0f0"/>
-            <rect x="310" y="0" width="290" height="205" fill="#dcdcdc"/>
-            <rect x="0" y="225" width="290" height="205" fill="#dcdcdc"/>
-            <rect x="310" y="225" width="290" height="205" fill="#111"/>
-            <g text-anchor="middle" fill="#111">
-              <text x="145" y="95" font-size="26" font-weight="800">Visione</text><text x="145" y="125" font-size="16">per la transizione</text>
-              <text x="455" y="95" font-size="26" font-weight="800">Teorie</text><text x="455" y="125" font-size="16">del cambiamento</text>
-              <text x="145" y="320" font-size="26" font-weight="800">Mentalità</text><text x="145" y="350" font-size="16">e postura</text>
-              <text x="455" y="320" font-size="26" font-weight="800" fill="#fff">Nuovi modi</text><text x="455" y="350" font-size="16" fill="#fff">di progettare</text>
-            </g>
-            <circle cx="300" cy="215" r="36" fill="#4cf03c" stroke="#fff" stroke-width="6"/>
-            <path d="M285 222 A15 15 0 1 1 300 230" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-          <figcaption>Ridisegnato da Irwin (2015) e Irwin e Kossoff.</figcaption>
-        </figure>
-      </div>
-
-      <div class="block two" id="processo">
-        <div>
-          <p class="label">Il processo</p>
-          <h3>Riformulare, intervenire, osservare</h3>
-          <p>Mappare il problema complesso e gli attori, con paure e speranze. Costruire una visione condivisa a lungo termine e procedere a ritroso con il backcasting.</p>
-          <p>Progettare ecologie di interventi, non soluzioni singole, poi osservare come risponde il sistema e correggere la rotta.</p>
-        </div>
-        <figure>
-          <svg viewBox="0 0 600 440" role="img" aria-label="Ciclo del Transition Design attorno a una visione condivisa: riformulare presente e futuro, progettare ecologie di interventi, attendere e osservare" font-family="Inter, Helvetica, Arial, sans-serif">
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111"/></marker></defs>
-            <circle cx="300" cy="228" r="62" fill="#4cf03c"/>
-            <g fill="none" stroke="#111" stroke-width="3">
-              <path d="M405 105 C470 150 500 230 480 300" marker-end="url(#ah)"/>
-              <path d="M400 385 C330 425 260 425 200 395" marker-end="url(#ah)"/>
-              <path d="M120 300 C100 230 130 150 195 105" marker-end="url(#ah)"/>
-            </g>
-            <g stroke="#111" stroke-width="2" fill="#fff">
-              <rect x="185" y="40" width="230" height="66"/>
-              <rect x="5" y="310" width="230" height="66"/>
-              <rect x="365" y="310" width="230" height="66"/>
-            </g>
-            <g text-anchor="middle" fill="#111">
-              <text x="300" y="70" font-size="20" font-weight="800">Riformulare</text><text x="300" y="93" font-size="14" fill="#555">presente e futuro</text>
-              <text x="120" y="340" font-size="20" font-weight="800">Attendere</text><text x="120" y="363" font-size="14" fill="#555">e osservare</text>
-              <text x="480" y="340" font-size="20" font-weight="800">Progettare</text><text x="480" y="363" font-size="14" fill="#555">ecologie di interventi</text>
-              <text x="300" y="222" font-size="18" font-weight="700">visione</text><text x="300" y="246" font-size="18" font-weight="700">condivisa</text>
-            </g>
-          </svg>
-          <figcaption>Semplificato da Irwin (2019).</figcaption>
-        </figure>
-      </div>
-
-      <div class="block two" id="orizzonti">
-        <div>
-          <p class="label">Uno strumento chiave</p>
-          <h3>Three Horizons</h3>
-          <p>Sharpe e colleghi (2016) leggono la transizione come compresenza di tre orizzonti: il sistema dominante che declina, le innovazioni di passaggio, i semi del futuro.</p>
-          <p>Aiuta a riconoscere che cosa sostenere e che cosa lasciar andare.</p>
-        </div>
-        <figure>
-          <svg viewBox="0 0 600 420" role="img" aria-label="Three Horizons: la curva H1 del sistema dominante declina, la curva H2 delle innovazioni di passaggio sale e scende al centro, la curva H3 dei semi del futuro cresce nel tempo" font-family="Inter, Helvetica, Arial, sans-serif">
-            <path d="M40 20 V380 H590" fill="none" stroke="#111" stroke-width="1.5"/>
-            <g fill="none" stroke-width="6" stroke-linecap="round">
-              <path d="M40 80 C200 80 300 200 420 290 S540 350 580 355" stroke="#9a9a9a"/>
-              <path d="M80 360 C180 352 230 155 320 150 C410 145 460 350 560 356" stroke="#111"/>
-              <path d="M40 368 C250 362 360 200 440 130 S540 65 580 60" stroke="#4cf03c"/>
-            </g>
-            <g font-size="15" fill="#111">
-              <text x="52" y="62">H1 · sistema dominante</text>
-              <text x="150" y="128">H2 · innovazioni di passaggio</text>
-              <text x="580" y="40" text-anchor="end" font-weight="700">H3 · semi del futuro</text>
-              <text x="40" y="405" fill="#777">oggi</text><text x="590" y="405" text-anchor="end" fill="#777">tempo</text>
-            </g>
-          </svg>
-          <figcaption>Ridisegnato da Sharpe et al. (2016).</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSIEME -->
-  <section class="row" id="insieme">
-    <aside>
-      <h2>Insieme</h2>
-      <ul class="sub">
-        <li><a href="#insieme">Immaginare e trasformare</a></li>
-      </ul>
-    </aside>
-    <div>
-      <p class="lead">La speculazione apre l'immaginazione, la transizione la ancora ai sistemi reali.</p>
-      <div class="cols">
-        <div>
-          <p class="label">Lockton e Candy, 2018</p>
-          <p>Un vocabolario per le visioni nel design per le transizioni.</p>
-        </div>
-        <div>
-          <p class="label">Jones e Van Ael, 2022</p>
-          <p>Immaginare futuri desiderati dentro il processo sistemico.</p>
-        </div>
-        <div>
-          <p class="label">Wong et al., 2026</p>
-          <p>Systemic Futures Dialogue: metodi speculativi e sistemici tra micro e macro, presente e futuro.</p>
-        </div>
-        <div>
-          <p class="label">Lockton, 2026</p>
-          <p>Probe speculativi per chiedere che cosa scomparirà nelle transizioni.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LABORATORIO -->
-  <section class="row" id="laboratorio">
-    <aside>
-      <h2>Laboratorio</h2>
-      <ul class="sub">
-        <li><a href="#laboratorio">Per la discussione</a></li>
-        <li><a href="#kit">Tre kit da usare in aula</a></li>
-        <li><a href="#materiali">Materiali didattici</a></li>
-      </ul>
-    </aside>
-    <div>
-      <div class="ask">
-        <p class="label" style="color:#111">Per la discussione</p>
-        <h3>Se doveste progettare la transizione del sistema alimentare del vostro territorio, quale futuro rendereste visibile per primo, e a chi lo mostrereste?</h3>
-        <p><b>Esercizio.</b> Immaginate un oggetto dal 2050 che racconti come è cambiato un elemento del sistema alimentare locale, poi ricostruite a ritroso tre interventi che lo rendono possibile.</p>
-        <p class="small">L'esercizio unisce i due approcci: l'oggetto dal futuro è design speculativo, la ricostruzione a ritroso degli interventi è backcasting, cioè Transition Design.</p>
-      </div>
-
-      <div class="block" id="kit" style="padding-top:2rem">
-        <p class="label">Strumenti aperti</p>
-        <h3>Tre kit da usare in aula</h3>
-        <div class="cols">
-          <div>
-            <p class="label">Speculativo · CC BY-NC-SA</p>
-            <h4>The Thing from the Future</h4>
-            <p>Candy e Watson, Situation Lab. Carte gratuite da stampare per immaginare oggetti dal futuro: arco temporale, ambito, oggetto, stato d'animo.</p>
-            <p><a href="https://situationlab.org" target="_blank" rel="noopener">situationlab.org</a></p>
-          </div>
-          <div>
-            <p class="label">Immaginari · CC BY-NC-SA</p>
-            <h4>New Metaphors</h4>
-            <p>Imaginaries Lab, Lockton et al. 150 carte e schede per riformulare problemi e immaginare futuri, con una sessione dedicata alla sostenibilità.</p>
-            <p><a href="https://imaginari.es" target="_blank" rel="noopener">imaginari.es</a></p>
-          </div>
-          <div>
-            <p class="label">Sistemico · CC BY 4.0</p>
-            <h4>Systemic Design Toolkit</h4>
-            <p>Design Council: undici strumenti stampabili lungo le fasi del design sistemico. In alternativa il kit di Namahn e shiftN, con sette strumenti gratuiti.</p>
-            <p><a href="https://www.designcouncil.org.uk" target="_blank" rel="noopener">designcouncil.org.uk</a></p>
-          </div>
-        </div>
-        <p class="src">Una sequenza possibile per l'esercizio: <em>The Thing from the Future</em> per generare l'oggetto dal 2050, poi una mappa degli attori e il backcasting con il Systemic Design Toolkit. Il corso di Speculative Design dell'Australian National University segue un percorso simile: Thing from the Future, carte archetipo, costruzione di mondi.</p>
-      </div>
-
-      <div class="block" id="materiali">
-        <p class="label">Per approfondire · Materiali didattici aperti</p>
-        <h3>Come lo insegnano gli altri</h3>
-        <table>
-          <thead><tr><th>Risorsa</th><th>Perché è utile</th></tr></thead>
-          <tbody>
-            <tr><td>Transition Design Seminar, Carnegie Mellon</td><td>Programma completo del seminario di Irwin, Kossoff e Tonkinwise, con letture</td></tr>
-            <tr><td>Irwin, Tonkinwise, Kossoff, <em>Cuaderno</em> 105, 2021</td><td>Come il Transition Design entra nel curriculum, dalla triennale al dottorato</td></tr>
-            <tr><td>Candy, <em>The Futures of Everyday Life</em>, 2010</td><td>La prima tesi di dottorato tra foresight e design</td></tr>
-            <tr><td>Bendor e Lupetti, <em>Teaching speculative design</em>, 2024</td><td>Il design speculativo come pratica didattica critica, ad accesso aperto</td></tr>
-            <tr><td>Mazé, lezione ad Aalto, 2019</td><td>Design e futures studies come pratica critica e politica</td></tr>
-            <tr><td>Atti RSD e DRS, 2021–2026</td><td>Articoli aperti su design sistemico, transizioni e speculazione</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- LETTURE -->
-  <section class="row" id="letture">
-    <aside>
-      <h2>Letture</h2>
-      <ul class="sub">
-        <li><a href="#letture">Letture essenziali</a></li>
-      </ul>
-    </aside>
-    <div class="reads">
-      <div>
-        <h4>Design speculativo e critico</h4>
-        <ul>
-          <li>Dunne, <em>Hertzian Tales</em>, 1999</li>
-          <li>Dunne e Raby, <em>Speculative Everything</em>, 2013</li>
-          <li>Dunne e Raby, <em>Not Here, Not Now</em>, 2025</li>
-          <li>Bleecker, <em>Design Fiction</em>, 2009</li>
-          <li>Candy e Dunagan, <em>The People Who Vanished</em>, Futures, 2017</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Transition Design</h4>
-        <ul>
-          <li>Fry, <em>Design Futuring</em>, 2009</li>
-          <li>Irwin, <em>Transition Design</em>, Design and Culture, 2015</li>
-          <li>Irwin, Kossoff e Tonkinwise, <em>Transition Design Provocation</em>, 2015</li>
-          <li>Sharpe et al., <em>Three Horizons</em>, Ecology and Society, 2016</li>
-          <li>Jones e Van Ael, <em>Design Journeys through Complex Systems</em>, 2022</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Critiche e contesto</h4>
-        <ul>
-          <li>Tonkinwise, <em>How We Intend to Future</em>, 2014</li>
-          <li>Escobar, <em>Designs for the Pluriverse</em>, 2018</li>
-          <li>Voros, <em>A generic foresight process framework</em>, 2003</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Ponti e casi</h4>
-        <ul>
-          <li>Wong et al., <em>Systemic Futures</em>, DIS 2026</li>
-          <li>Lockton, <em>What Doesn't Have a Place in the Future?</em>, 2026</li>
-          <li>Buckton et al., <em>FixOurFood</em>, 2024</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="page">
-    <span>Progettare futuri · Dal design speculativo al Transition Design</span>
-    <span>Storia del Pensiero Sistemico · Lab di Storia per i Sistemi Alimentari</span>
-  </div>
-</footer>
+<div class="ql" id="ql" role="dialog" aria-modal="true" aria-label="Anteprima"><button id="qlx" aria-label="Chiudi">×</button><figure><img id="qli" alt=""><figcaption id="qlc"></figcaption></figure></div>
 
 <script>
-  // Immagini dei casi studio: se il file esiste mostra la foto, altrimenti il riquadro nero
-  document.querySelectorAll('.thumb img').forEach(function (img) {
-    function ok() { img.parentNode.classList.add('has-img'); }
-    function ko() { img.remove(); }
-    if (img.complete && img.naturalWidth > 0) ok();
-    else if (img.complete) ko();
-    else { img.addEventListener('load', ok); img.addEventListener('error', ko); }
-  });
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I=n=>`img/${n}.jpg`;
+const FOLD=(w=76)=>`<svg viewBox="0 0 80 62" width="${w}" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h20l6 6h38a4 4 0 0 1 4 4v4H4z" fill="#2F8FE0"/><rect x="4" y="14" width="72" height="44" rx="5" fill="#5AB7F2"/><rect x="4" y="14" width="72" height="5" rx="2" fill="#8DD0F8"/></svg>`;
 
-  // Filtri dell'archivio
-  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
-  var buttons = document.querySelectorAll('#filtri button');
-  buttons.forEach(function (b) {
-    var f = b.getAttribute('data-filter');
-    var n = f === 'tutti' ? cases.length : cases.filter(function (c) { return c.getAttribute('data-cat').split(' ').indexOf(f) > -1; }).length;
-    b.querySelector('.count').textContent = n;
-    if (n === 0 && f !== 'tutti') b.parentNode.hidden = true;
-    b.addEventListener('click', function () {
-      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cases.forEach(function (c) {
-        c.hidden = !(f === 'tutti' || c.getAttribute('data-cat').split(' ').indexOf(f) > -1);
-      });
-    });
-  });
+/* quick look */
+const ql=document.getElementById("ql"),qli=document.getElementById("qli"),qlc=document.getElementById("qlc");let back=null;
+const look=(src,cap)=>{back=document.activeElement;qli.src=src;qli.alt=cap;qlc.textContent=cap;ql.classList.add("on");document.getElementById("qlx").focus()};
+const unlook=()=>{ql.classList.remove("on");if(back)back.focus()};
+document.getElementById("qlx").addEventListener("click",unlook);
+ql.addEventListener("click",e=>{if(e.target===ql)unlook()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ql.classList.contains("on"))unlook()});
 
-  // Voce attiva nella barra in alto
-  var links = document.querySelectorAll('.top nav a');
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section.row').forEach(function (s) { obs.observe(s); });
+/* cartelle */
+const FO=[
+{t:"Botteghe",d:"Le origini a Parma: vetrine con la pasta legata a fasci, come covoni.",f:[["bottega_parma","pastificio_parma.jpg","Pastificio Barilla, Parma: la vetrina"],["vetrina_1877","vetrina_numeri.jpg","Una vetrina con i numeri della fabbrica: casa fondata nel 1877"],["bottega_luigi","bottega.jpg","Una bottega e la sua famiglia"]]},
+{t:"Fabbrica",d:"Il pastificio, il magazzino, i reparti e le persone.",f:[["fabbrica","pastificio_esterno.jpg","Il pastificio Barilla"],["lavoratori","foto_di_gruppo.jpg","Foto di gruppo davanti alla fabbrica"],["magazzino","magazzino_semola.jpg","Il magazzino dei sacchi"],["reparto","reparto_macchine.jpg","Un reparto di produzione"],["braibanti","macchina_braibanti.jpg","Una macchina per la pasta corta"],["spaghetti_linea","linea_spaghetti.jpg","La linea degli spaghetti"],["falegnami","falegnameria.jpg","In falegnameria"]]},
+{t:"Fiere",d:"Stand e allestimenti: già allora l’azienda faceva mostre di sé.",f:[["fiera_francia","fiera_francia.jpg","Una fiera in Francia: “les véritables pâtes italiennes”"],["stand_grano","stand_grano_nazionale.jpg","Lo stand “prodotti di grano duro nazionale”"],["expo_oggi","stand_contemporaneo.jpg","Uno stand di oggi, con la storia per periodi"]]},
+{t:"Pubblicità",d:"Manifesti e annunci: come la pasta è stata raccontata.",f:[["pertutti","pasta_per_tutti_1959.jpg","“Questa è la pasta per tutti”, 1959"],["poster_farfalle","manifesto_farfalle.jpg","Manifesto con farfalle e rigatoni"],["aldente","sempre_al_dente.jpg","“Pasta sempre al dente”"],["poster_forchetta","intensely_italian.jpg","Intensely Italian"],["poster_penne","penne.jpg","Intensely Italian, la penna"]]},
+{t:"Packaging",d:"Sacchetti, scatole e il blu: un secolo di confezioni.",f:[["pack_antichi","confezioni_storiche.jpg","Confezioni storiche"],["sacchetti","sacchetti.jpg","Sacchetti di pasta"],["pack_bn","scatola_bn.jpg","Una scatola fotografata in archivio"],["pack_anni60","scatole_anni60.jpg","Scatole e nidi"],["pack_semola","pasta_di_semola.jpg","Pasta di semola di grano duro"],["pack_evoluzione","evoluzione_pack.jpg","L’evoluzione delle scatole"],["pack_oggi","pack_oggi.jpg","Il pacco di oggi: 100% grano italiano"],["zagnoli","edizione_artista.jpg","Un’edizione d’artista di Olimpia Zagnoli"]]},
+{t:"Marchio",d:"Il nome che cambia forma dal 1908 a oggi, e lo scaffale che lo conserva.",f:[["logo_evoluzione","marchio_1908_2022.jpg","L’evoluzione del marchio, 1908–2022"],["archivio_scaffali","archivio_storico.jpg","Gli scaffali dell’archivio"]]},
+{t:"Futuro",d:"La cartella che l’archivio non ha ancora: qui vanno l’immagine del futuro probabile e quella del preferibile.",f:[["grano_montagna","probabile_2050.jpg","Il futuro probabile: il grano sale in montagna"],[null,"preferibile_2050.jpg","Il futuro preferibile"]]}];
+const side=document.getElementById("side"),fg=document.getElementById("fgrid"),crumb=document.getElementById("crumb"),desc=document.getElementById("desc"),wt=document.getElementById("wtitle");
+side.insertAdjacentHTML("beforeend",FO.map((f,i)=>`<button data-i="${i}" aria-pressed="false">${FOLD(18)}${esc(f.t)}</button>`).join(""));
+const showRoot=()=>{crumb.textContent="Archivio della mostra";wt.textContent="Archivio della mostra";desc.textContent="Sei cartelle, come i capitoli della ricerca. Doppio clic non serve: basta un clic.";
+fg.innerHTML=FO.map((f,i)=>`<button class="fic" data-i="${i}" style="--d:${i*.05}s" aria-pressed="false">${FOLD()}<span>${esc(f.t)}</span></button>`).join("");
+fg.querySelectorAll(".fic").forEach(b=>b.addEventListener("click",()=>openF(+b.dataset.i)));
+side.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"))};
+const openF=i=>{const f=FO[i];crumb.innerHTML=`<button id="up" style="border:0;background:none;color:var(--blue);padding:0;min-height:32px">Archivio della mostra</button> › ${esc(f.t)}`;wt.textContent=f.t;desc.textContent=f.d;
+fg.innerHTML=f.f.map((x,k)=>x[0]?`<button class="file" style="--d:${k*.08}s" data-src="${I(x[0])}" data-cap="${esc(x[2])}"><img src="${I(x[0])}" alt="${esc(x[2])}"><span>${esc(x[1])}</span></button>`:`<div class="file" style="--d:${k*.08}s"><div class="ph">${esc(x[2])}<br>qui la vostra immagine</div><span>${esc(x[1])}</span></div>`).join("");
+fg.querySelectorAll("button.file").forEach(b=>b.addEventListener("click",()=>look(b.dataset.src,b.dataset.cap)));
+document.getElementById("up").addEventListener("click",showRoot);
+side.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)))};
+side.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openF(+b.dataset.i)));
+showRoot();
+/* mini finder in hero */
+document.getElementById("minigrid").innerHTML=["Botteghe","Fabbrica","Fiere","Packaging","Marchio","Futuro"].map(t=>`<div class="fic">${FOLD(60)}<span>${t}</span></div>`).join("");
+
+
+/* scatola */
+const BX=[["bottega_parma","1877","La bottega a Parma"],["fiera_francia","Anni ’20","Il grano viene da lontano"],["stand_grano","Anni ’30","Grano duro nazionale"],["pertutti","1959","Pasta per tutti"],["pack_anni60","Anni ’60","Le scatole cambiano"],["pack_oggi","Oggi","100% grano italiano"]];
+const strip=document.getElementById("strip"),bd=document.getElementById("boxdemo"),bb=document.getElementById("boxbtn");
+strip.innerHTML=BX.map((x,i)=>`<div class="it" style="--d:${i*.09}s"><img src="${I(x[0])}" alt="${esc(x[2])}" loading="lazy"><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join("")+`<div class="it" style="--d:${BX.length*.09}s;outline:3px dashed #4CF03C"><img src="img/grano_montagna.jpg" alt="Grano in montagna, 2050"><b>2050</b><span>Scenario immaginario: il grano sale in montagna</span></div>`;
+const tog=()=>{const o=bd.classList.toggle("open");bb.textContent=o?"Richiudi la scatola":"Apri la scatola";bb.setAttribute("aria-expanded",String(o));if(!o)strip.scrollTo({left:0})};bb.addEventListener("click",tog);bd.querySelector(".pbox").addEventListener("click",tog);
+
+/* spaghetto */
+const SPI=[[.12,"bottega_parma","1877 · La bottega","La pasta lunga legata a fasci in vetrina, come covoni."],[.26,"magazzino","La semola","Sacchi di semola di grano duro: da qui parte tutto."],[.40,"spaghetti_linea","La linea","Gli spaghetti escono dalla trafila e si stendono ad asciugare."],[.54,"pertutti","1959 · Per tutti","La pasta entra in ogni casa: cento lire al pacco."],[.68,"pack_oggi","Oggi","Sul pacco: 100% grano italiano."],[.80,"gusto","Il piatto","Il filo finisce nel piatto: sapore, ricordo, abitudine."],[.92,"GEYSER","2050 · Scenario immaginario","Spaghetti cotti nelle sorgenti termali: l’energia della terra al posto del gas. E con quale grano, con quanta acqua?"]];
+const sp=document.getElementById("sp"),spl=document.getElementById("spl"),coil=document.getElementById("coil");
+sp.insertAdjacentHTML("beforeend",SPI.map((x,i)=>`<div class="m ${i%2?"r":"l"}${x[1]&&x[1]!=="GEYSER"?"":" fut"}" style="top:calc(${x[0]*100}% - 60px)" data-f="${x[0]}">${x[1]==="GEYSER"?`<img src="img/geyser.svg" alt="Spaghetti che cuociono in vasche termali, con un geyser fumante sullo sfondo">`:x[1]?`<img src="${I(x[1])}" alt="${esc(x[2])}" loading="lazy">`:`<div class="ph">Il vostro 2050</div>`}<b>${esc(x[2])}</b><p>${esc(x[3])}</p></div>`).join(""));
+const mm=[...sp.querySelectorAll(".m")];let plen=0,pth=null;
+const drawSp=()=>{const W=sp.clientWidth,H=sp.clientHeight;if(!W)return;const cx=W/2,a=Math.min(W*.09,70);let d=`M${cx},130`;const n=26;
+for(let k=1;k<=n;k++){const y=130+(H-200)*k/n,x=cx+(k%2?a:-a);d+=` Q${x},${y-(H-200)/n/2} ${cx},${y}`}
+spl.setAttribute("viewBox",`0 0 ${W} ${H}`);spl.innerHTML=`<path d="${d}" fill="none" stroke="#B8902F" stroke-width="11" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F2C94C" stroke-width="7" stroke-linecap="round"/>`;
+pth=[...spl.querySelectorAll("path")];plen=pth[0].getTotalLength();pth.forEach(p=>{p.style.strokeDasharray=plen});upd()};
+const upd=()=>{if(!pth)return;const r=sp.getBoundingClientRect(),vh=innerHeight;let p=(vh*.65-r.top)/r.height;p=Math.max(0,Math.min(1,p));
+pth.forEach(x=>x.style.strokeDashoffset=plen*(1-p));coil.style.opacity=String(1-p*.9);mm.forEach(m=>m.classList.toggle("on",p>=+m.dataset.f-.04))};
+const spro=new ResizeObserver(drawSp);spro.observe(sp);addEventListener("scroll",upd,{passive:true});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){mm.forEach(m=>m.classList.add("on"))}
+
+/* lezioni */
+const LE=[["m_lettere","L’oggetto vero","Una lettera originale vale più di una foto: se non si può portare, si riproduce in scala reale."],["m_vetrina","La frase in grande","Una riga d’archivio stampata enorme, sopra una foto e davanti agli oggetti."],["m_bottiglie","Il catalogo","Ogni oggetto ha un numero e un cartellino: anche in mostra la ricerca si vede catalogata."],["m_etichette","Il tavolo da sfogliare","Album, etichette, quaderni aperti: il visitatore sfoglia come in sala di consultazione."],["m_diapositive","La luce","Diapositive e negativi sul piano luminoso: l’archivio fotografico si guarda in controluce."]];
+document.getElementById("les").innerHTML=LE.map(l=>`<figure><button style="border:0;padding:0;background:none" data-src="${I(l[0])}" data-cap="${esc(l[1]+'. '+l[2])}"><img src="${I(l[0])}" alt="${esc(l[1])}" loading="lazy"></button><b>${esc(l[1])}</b><figcaption>${esc(l[2])}</figcaption></figure>`).join("");
+document.querySelectorAll("#les button").forEach(b=>b.addEventListener("click",()=>look(b.dataset.src,b.dataset.cap)));
+
+/* sensi */
+const SE=[["vista_cartella","I più immediati","Vista","Poche immagini, grandi: i colori della materia prima, il blu delle scatole, l’immagine del futuro. Si parte dalla cartella delle immagini raccolte e si sceglie.",1],
+["TATTO","I più immediati","Tatto","Semola e acqua: da qui ha origine tutta la pasta. Toccare la semola, impastarla, sentire la spiga. Come nella visita: le mani dentro le materie prime, qui botaniche essiccate.",1],
+["cuffie","Se volete","Udito","Che cosa volete evocare? Il suono della materia prima (il grano mosso dal vento, la semola che scorre), della produzione (la trafila, la linea), del prodotto (la pasta che si spezza, l’acqua che bolle), e le voci delle interviste.",0],
+["VIDEO","Se volete","Olfatto","Quali odori ricordano il vostro prodotto? Il grano al sole, la semola, la pasta che asciuga, l’acqua di cottura. Come nella sala vista in visita: barattoli con il tappo di sughero sopra la pasta, da aprire e annusare.",0],
+["gusto","Se volete","Gusto","Un assaggio di ieri e uno del futuro: una ricetta d’archivio, un grano nuovo. Il sapore è il ricordo più forte che un prodotto lascia.",0]];
+document.getElementById("sen").innerHTML=SE.map(x=>`<article class="${x[4]?"g":""}">${x[0]==="TATTO"?`<video class="autov" src="img/tatto.mp4" poster="img/tatto_poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Una mano tra le materie prime essiccate"></video>`:x[0]==="VIDEO"?`<video class="autov" id="olf" src="img/olfatto.mp4" poster="img/olfatto_poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Barattoli da annusare in una sala museale"></video>`:`<img src="${I(x[0])}" alt="${esc(x[2])}" loading="lazy">`}<div><small>${esc(x[1])}</small><h3>${esc(x[2])}</h3><p>${esc(x[3])}</p>${x[0]==="VIDEO"?`<button id="olfb" class="vbtn">Guarda la sala intera</button>`:""}</div></article>`).join("");
+{const v=document.getElementById("olf"),b=document.getElementById("olfb");let alt=false;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".autov").forEach(x=>{x.removeAttribute("autoplay");x.pause();x.controls=true})}
+b.addEventListener("click",()=>{alt=!alt;v.src=alt?"img/olfatto_sala.mp4":"img/olfatto.mp4";b.textContent=alt?"Guarda il barattolo da vicino":"Guarda la sala intera";v.play().catch(()=>{v.controls=true})})}
+
+/* stampe */
+const GA=[["expo_oggi","La parete del tempo","La storia divisa per periodi su una parete, con foto e oggetti sugli scaffali e la materia prima in vasi di vetro.","pannelli, mensole, vasi, la materia prima vera"],
+["fabbrica","Rifotografia","Stessa inquadratura in tre tempi: la foto d’archivio, lo stesso luogo oggi, il collage del 2050.","stampe A3, una macchina fotografica, un punto di vista fisso"],
+["schede","Schede d’archivio","Ogni foto montata su un cartoncino con linguetta e due righe: anno, luogo, che cosa guardare.","cartoncino, stampe 10×15, una griglia a parete"],
+["leporello_parete","Leporelli a parete","Piccoli libri a fisarmonica appesi: il visitatore li apre, ogni pannello è una svolta.","carta piegata, colla, una mensola o dei chiodini"],
+["fisarmonica","Libro a fisarmonica","La timeline in un unico libro che si srotola sul tavolo; l’ultimo pannello si apre sul futuro.","una striscia lunga di carta, stampe in sequenza"],
+["parole","Parole da comporre","Parole su mensole: il visitatore compone la sua frase sul futuro dell’azienda.","cartoncini, mensole leggere, un pennarello"]];
+const gal=document.getElementById("gal");
+gal.innerHTML=GA.map(g=>`<article class="card"><img src="${I(g[0])}" alt="${esc(g[1])}" loading="lazy"><div><small>Formato</small><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p><p class="mat">Serve: ${esc(g[3])}</p></div></article>`).join("");
+const gstep=d=>gal.scrollBy({left:d*316});
+document.getElementById("gp").addEventListener("click",()=>gstep(-1));document.getElementById("gn").addEventListener("click",()=>gstep(1));
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")gstep(1);if(e.key==="ArrowLeft")gstep(-1)});
+
+/* cronologia */
+const CH=[[1877,"bottega_parma","Pastificio Barilla, Parma: casa fondata nel 1877"],[1912,"lavoratori","Foto di gruppo, primo Novecento"],[1924,"fiera_francia","Fiera in Francia, anni ’20 circa"],[1934,"stand_grano","Grano duro nazionale, anni ’30 circa"],[1938,"magazzino","Il magazzino della semola"],[1955,"braibanti","Macchine per la pasta, anni ’50 circa"],[1959,"pertutti","Pasta per tutti, 1959"],[1966,"pack_anni60","Scatole, anni ’60 circa"],[1985,"aldente","Sempre al dente, anni ’80 circa"],[2008,"logo_evoluzione","Il marchio dal 1908 al 2022"],[2016,"poster_forchetta","Intensely Italian, anni 2010"],[2024,"pack_oggi","100% grano italiano, oggi"]];
+const Y0=1870,Y1=2058,TW=3000,X=y=>40+(y-Y0)/(Y1-Y0)*(TW-80);
+let h="";for(let y=1880;y<=2050;y+=10)h+=`<span class="tick" style="left:${X(y)}px">${y}</span>`;
+h+=`<div class="axis"></div>`;
+CH.forEach((c,i)=>{h+=`<span class="pt" style="left:${X(c[0])}px"></span><button class="citem" style="left:${X(c[0])-59}px;bottom:${96+(i%3)*46}px" data-src="${I(c[1])}" data-cap="${esc(c[2])}"><img src="${I(c[1])}" alt="${esc(c[2])}" loading="lazy"><span>${esc(c[2])}</span></button>`});
+h+=`<span class="pt g" style="left:${X(2050)}px"></span><div class="citem" style="left:${X(2050)-59}px;bottom:96px"><button class="citem" style="position:static;width:100%" data-src="img/grano_montagna.jpg" data-cap="2050, scenario immaginario: il grano sale in montagna"><img src="img/grano_montagna.jpg" alt="Grano in montagna, 2050" style="border:3px dashed #4CF03C;aspect-ratio:3/4;object-fit:cover"></button><span>2050 · il grano sale in montagna</span></div>`;
+const ct=document.getElementById("ct");ct.innerHTML=h;
+ct.querySelectorAll("button.citem").forEach(b=>b.addEventListener("click",()=>look(b.dataset.src,b.dataset.cap)));
+const cs=document.getElementById("cs");
+document.getElementById("cp").addEventListener("click",()=>cs.scrollBy({left:-420}));document.getElementById("cn").addEventListener("click",()=>cs.scrollBy({left:420}));
+cs.addEventListener("keydown",e=>{if(e.key==="ArrowRight")cs.scrollBy({left:200});if(e.key==="ArrowLeft")cs.scrollBy({left:-200})});
+
+/* racconto */
+const FR=[["bottega_parma","Pastificio Barilla, Parma: la pasta lunga legata a fasci in vetrina."],["lavoratori","Foto di gruppo davanti alla fabbrica."],["fiera_francia","Una fiera in Francia: la pasta nasce “dai migliori grani di Russia”."],["stand_grano","Lo stand dei “prodotti di grano duro nazionale”."],["pertutti","“Questa è la pasta per tutti”, giugno 1959."],["pack_oggi","Il pacco di oggi: 100% grano italiano."]];
+const SC={prob:["Il futuro probabile · scenario d’esempio",["Le pianure sono troppo calde e secche: il grano duro sale in montagna, su terrazze.","La Pianura Padana si spacca al sole; la semola costa di più e arriva da più lontano.","Il pacco resta blu, ma sul retro c’è scritto “grano di montagna”."]],pref:["Il futuro preferibile · scenario d’esempio",["Varietà di grano duro adatte al nuovo clima, coltivate vicino a Parma.","Contratti di filiera che premiano chi risparmia acqua e suolo.","Scenario immaginario: spaghetti cotti nelle sorgenti termali, con l’energia della terra."]]};
+const pl=document.getElementById("plate");
+pl.innerHTML=FR.map((f,i)=>`<div class="frame${i?"":" on"}" data-k="${i}"><img src="${I(f[0])}" alt="${esc(f[1])}"><p>${esc(f[1])}</p></div>`).join("")+`<div class="frame" data-k="6"><div class="fut"><div class="seg" role="group" aria-label="Scegli il futuro"><button aria-pressed="true" data-s="prob">Probabile</button><button aria-pressed="false" data-s="pref">Preferibile</button></div><div class="scene" id="scene"></div><p style="font-size:13.5px;color:#A3A19A;margin:0">Il posto dell’immagine del gruppo: un collage, una scena, un oggetto dal futuro.</p></div></div>`;
+const scene=document.getElementById("scene");
+const setS=k=>{const s=SC[k];scene.className="scene"+(k==="pref"?" p":"");scene.innerHTML=`<b>${esc(s[0])}</b><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;pl.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===k)))};
+pl.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setS(b.dataset.s)));setS("prob");
+const frames=[...pl.querySelectorAll(".frame")],steps=[...document.querySelectorAll(".step")];
+const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.toggle("on",s===e.target));frames.forEach(f=>f.classList.toggle("on",f.dataset.k===e.target.dataset.f))}})},{rootMargin:"-45% 0px -45% 0px"});
+steps.forEach(s=>sio.observe(s));steps[0].classList.add("on");
+
+/* nav attivo */
+const links=[...document.querySelectorAll("nav a")];
+const nio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>nio.observe(s));
+}
 </script>
-
 </body>
 </html>
