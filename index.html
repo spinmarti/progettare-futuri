@@ -222,7 +222,7 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </div></header>
 
-<nav><div class="wrap"><b>Immaginare la mostra</b><a href="#percorso">Percorso</a><a href="#archivio">Archivio</a><a href="#filrouge">Fil rouge</a><a href="#metafore">Metafore</a><a href="#stampare">Stampare</a><a href="#sensi">Sensi</a><a href="#cartelle">Cartelle</a><a href="#cronologia">Cronologia</a><a href="#racconto">Racconto</a><a href="#ibrido">Ibrido</a></div></nav>
+<nav><div class="wrap"><b>Immaginare la mostra</b><a href="#percorso">Percorso</a><a href="#archivio">Archivio</a><a href="#filrouge">Fil rouge</a><a href="#metafore">Metafore</a><a href="#stampare">Stampare</a><a href="#sensi">Sensi</a><a href="#cartelle">Cartelle</a><a href="#ibrido">Ibrido</a></div></nav>
 
 <section class="band" id="percorso"><div class="wrap">
 <div class="head"><h2>Un percorso in tre tempi</h2><p>Qualunque forma scegliate, il visitatore attraversa la ricerca nello stesso ordine: dal passato al presente, e lì la strada si apre in più futuri.</p></div>
@@ -291,29 +291,6 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </div>
 </div></section>
-
-<section class="band" id="cronologia" style="background:#141413"><div class="wrap">
-<div class="head"><h2>Scorrere <span class="hl">il tempo</span></h2><p>Una cronologia visiva dei materiali Barilla, sopra una linea del tempo in scala reale fino al 2050. Si vede dove la storia è densa e dove tace. Riferimento: <a href="https://bertbalcaen.be/visual-chronology/">Visual Chronology</a> di Bert Balcaen.</p></div>
-<div class="cwrap"><div class="cscroll" id="cs" tabindex="0" aria-label="Cronologia scorrevole"><div class="ctrack" id="ct" style="width:3000px"></div></div></div>
-<p class="note">Date indicative, ricavate dai materiali: da verificare con l’Archivio Storico Barilla.</p><div class="gbtn"><button id="cp" aria-label="Indietro nel tempo">←</button><button id="cn" aria-label="Avanti nel tempo">→</button></div>
-</div></section>
-
-<section class="band" id="racconto"><div class="wrap">
-<div class="head"><h2>Dall’origine <span class="hl">al futuro</span></h2><p>Il racconto Barilla da scorrere, con il grano come fil rouge: a ogni tappa cambia l’immagine. L’ultima non è nell’archivio, è il futuro.</p></div>
-</div>
-<div class="story wrap">
-<div class="steps" id="steps">
-<article class="step" data-f="0"><p class="yr">1877</p><h3>Una bottega a Parma</h3><p>Tutto comincia da una bottega di pane e pasta a Parma. Nelle vetrine la pasta lunga è legata a fasci, come covoni di grano: il prodotto si mostra per quello che è.</p></article>
-<article class="step" data-f="1"><p class="yr">Primo ’900</p><h3>La fabbrica e chi ci lavora</h3><p>La bottega diventa pastificio. Le foto di gruppo davanti alla fabbrica ricordano che dietro ogni pacco ci sono centinaia di persone.</p></article>
-<article class="step" data-f="2"><p class="yr">Anni ’20</p><h3>Il grano viene da lontano</h3><p class="quote">“…fabriquée avec les semoules retirées des meilleurs blés de Russie”</p><p>In una fiera in Francia la pasta si vende raccontando il grano russo da cui nasce. La materia prima è già al centro della comunicazione: ecco il fil rouge.</p></article>
-<article class="step" data-f="3"><p class="yr">Anni ’30</p><h3>Grano duro nazionale</h3><p>Pochi anni dopo gli stand celebrano i “prodotti di grano duro nazionale”, e i magazzini si riempiono di sacchi di semola. Da dove viene il grano cambia con la storia del paese.</p></article>
-<article class="step" data-f="4"><p class="yr">Anni ’50–’60</p><h3>Macchine e pasta per tutti</h3><p>Le linee industriali producono a ritmo continuo; nel 1959 la pubblicità parla di “pasta per tutti” a cento lire. La scatola blu diventa riconoscibile ovunque.</p></article>
-<article class="step" data-f="5"><p class="yr">Oggi</p><h3>Il grano, scritto sulla scatola</h3><p>Sul pacco di oggi c’è “100% grano italiano”; il marchio è cambiato molte volte dal 1908; l’archivio conserva tutto, scaffale dopo scaffale.</p></article>
-<article class="step" data-f="6"><p class="yr">2050</p><h3>E il grano di domani?</h3><p>Con estati più calde e meno acqua, il grano duro potrebbe cambiare luogo, varietà, prezzo. Scegliete quale futuro guardare. Gli scenari sono esempi, da sostituire con quelli del gruppo.</p></article>
-</div>
-<aside class="plate" id="plate" aria-live="polite"></aside>
-</div>
-</section>
 
 <section class="band" id="ibrido" style="background:#141413"><div class="wrap">
 <div class="head"><h2>Tra carta <span class="hl">e schermo</span></h2><p>Le mostre migliori mescolano i due mondi: la carta attira e si tocca, lo schermo porta in profondità.</p></div>
@@ -432,31 +409,6 @@ gal.innerHTML=GA.map(g=>`<article class="card"><img src="${I(g[0])}" alt="${esc(
 const gstep=d=>gal.scrollBy({left:d*316});
 document.getElementById("gp").addEventListener("click",()=>gstep(-1));document.getElementById("gn").addEventListener("click",()=>gstep(1));
 gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")gstep(1);if(e.key==="ArrowLeft")gstep(-1)});
-
-/* cronologia */
-const CH=[[1877,"bottega_parma","Pastificio Barilla, Parma: casa fondata nel 1877"],[1912,"lavoratori","Foto di gruppo, primo Novecento"],[1924,"fiera_francia","Fiera in Francia, anni ’20 circa"],[1934,"stand_grano","Grano duro nazionale, anni ’30 circa"],[1938,"magazzino","Il magazzino della semola"],[1955,"braibanti","Macchine per la pasta, anni ’50 circa"],[1959,"pertutti","Pasta per tutti, 1959"],[1966,"pack_anni60","Scatole, anni ’60 circa"],[1985,"aldente","Sempre al dente, anni ’80 circa"],[2008,"logo_evoluzione","Il marchio dal 1908 al 2022"],[2016,"poster_forchetta","Intensely Italian, anni 2010"],[2024,"pack_oggi","100% grano italiano, oggi"]];
-const Y0=1870,Y1=2058,TW=3000,X=y=>40+(y-Y0)/(Y1-Y0)*(TW-80);
-let h="";for(let y=1880;y<=2050;y+=10)h+=`<span class="tick" style="left:${X(y)}px">${y}</span>`;
-h+=`<div class="axis"></div>`;
-CH.forEach((c,i)=>{h+=`<span class="pt" style="left:${X(c[0])}px"></span><button class="citem" style="left:${X(c[0])-59}px;bottom:${96+(i%3)*46}px" data-src="${I(c[1])}" data-cap="${esc(c[2])}"><img src="${I(c[1])}" alt="${esc(c[2])}" loading="lazy"><span>${esc(c[2])}</span></button>`});
-h+=`<span class="pt g" style="left:${X(2050)}px"></span><div class="citem" style="left:${X(2050)-59}px;bottom:96px"><button class="citem" style="position:static;width:100%" data-src="img/grano_montagna.jpg" data-cap="2050, scenario immaginario: il grano sale in montagna"><img src="img/grano_montagna.jpg" alt="Grano in montagna, 2050" style="border:3px dashed #4CF03C;aspect-ratio:3/4;object-fit:cover"></button><span>2050 · il grano sale in montagna</span></div>`;
-const ct=document.getElementById("ct");ct.innerHTML=h;
-ct.querySelectorAll("button.citem").forEach(b=>b.addEventListener("click",()=>look(b.dataset.src,b.dataset.cap)));
-const cs=document.getElementById("cs");
-document.getElementById("cp").addEventListener("click",()=>cs.scrollBy({left:-420}));document.getElementById("cn").addEventListener("click",()=>cs.scrollBy({left:420}));
-cs.addEventListener("keydown",e=>{if(e.key==="ArrowRight")cs.scrollBy({left:200});if(e.key==="ArrowLeft")cs.scrollBy({left:-200})});
-
-/* racconto */
-const FR=[["bottega_parma","Pastificio Barilla, Parma: la pasta lunga legata a fasci in vetrina."],["lavoratori","Foto di gruppo davanti alla fabbrica."],["fiera_francia","Una fiera in Francia: la pasta nasce “dai migliori grani di Russia”."],["stand_grano","Lo stand dei “prodotti di grano duro nazionale”."],["pertutti","“Questa è la pasta per tutti”, giugno 1959."],["pack_oggi","Il pacco di oggi: 100% grano italiano."]];
-const SC={prob:["Il futuro probabile · scenario d’esempio",["Le pianure sono troppo calde e secche: il grano duro sale in montagna, su terrazze.","La Pianura Padana si spacca al sole; la semola costa di più e arriva da più lontano.","Il pacco resta blu, ma sul retro c’è scritto “grano di montagna”."]],pref:["Il futuro preferibile · scenario d’esempio",["Varietà di grano duro adatte al nuovo clima, coltivate vicino a Parma.","Contratti di filiera che premiano chi risparmia acqua e suolo.","Scenario immaginario: spaghetti cotti nelle sorgenti termali, con l’energia della terra."]]};
-const pl=document.getElementById("plate");
-pl.innerHTML=FR.map((f,i)=>`<div class="frame${i?"":" on"}" data-k="${i}"><img src="${I(f[0])}" alt="${esc(f[1])}"><p>${esc(f[1])}</p></div>`).join("")+`<div class="frame" data-k="6"><div class="fut"><div class="seg" role="group" aria-label="Scegli il futuro"><button aria-pressed="true" data-s="prob">Probabile</button><button aria-pressed="false" data-s="pref">Preferibile</button></div><div class="scene" id="scene"></div><p style="font-size:13.5px;color:#A3A19A;margin:0">Il posto dell’immagine del gruppo: un collage, una scena, un oggetto dal futuro.</p></div></div>`;
-const scene=document.getElementById("scene");
-const setS=k=>{const s=SC[k];scene.className="scene"+(k==="pref"?" p":"");scene.innerHTML=`<b>${esc(s[0])}</b><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;pl.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===k)))};
-pl.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setS(b.dataset.s)));setS("prob");
-const frames=[...pl.querySelectorAll(".frame")],steps=[...document.querySelectorAll(".step")];
-const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.toggle("on",s===e.target));frames.forEach(f=>f.classList.toggle("on",f.dataset.k===e.target.dataset.f))}})},{rootMargin:"-45% 0px -45% 0px"});
-steps.forEach(s=>sio.observe(s));steps[0].classList.add("on");
 
 /* nav attivo */
 const links=[...document.querySelectorAll("nav a")];
